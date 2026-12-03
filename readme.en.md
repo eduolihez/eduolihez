@@ -2,7 +2,7 @@
 
 <p align="center">
   <b>SOC Analyst · Blue Team · AI-driven threat detection</b><br>
-  <sub>📍 Badalona · Barcelona</sub>
+  <sub>Badalona · Barcelona</sub>
 </p>
 
 <p align="center">
@@ -13,89 +13,56 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/github/followers/eduolihez?style=flat-square&logo=github&color=10B981&labelColor=181717" alt="GitHub followers" />
+  <a href="readme.md">Español</a> · <b>English</b>
 </p>
 
-<p align="center">
-  <a href="readme.md">Versión en Español</a> · <b>English version</b>
-</p>
+## About me
 
----
+Security analyst focused on threat detection, incident response and automation with Python. I work daily with XDR and SIEM (Trend Micro Vision One), Fortinet (FortiGate and FortiAnalyzer) and Active Directory, and I use AI for threat investigation and phishing analysis. I hold certifications from Fortinet (NSE), Microsoft and Trend Micro.
 
-### 👋 About Me
-Security analyst specialized in threat detection, incident response and automation with Python. I work daily with XDR/SIEM (Trend Micro Vision One), Fortinet (FortiGate/FortiAnalyzer) and Active Directory, applying AI to threat investigation and phishing analysis. Certified by Fortinet (NSE), Microsoft and Trend Micro. Based in Badalona (Barcelona).
+## Featured projects
 
----
-
-### 📊 GitHub Activity
-<p align="center">
-  <img height="165" src="https://eduolihez.com/api/github-stats.php" alt="GitHub stats" />
-  <img height="165" src="https://eduolihez.com/api/github-langs.php" alt="Most used languages" />
-</p>
-<p align="center">
-  <img height="165" src="https://eduolihez.com/api/github-streak.php" alt="Contribution streak" />
-</p>
-
----
-
-### 💻 Open Source
-
-<details>
-<summary><b>🛡️ Security and threat intelligence</b></summary>
-<br>
-
-| Project | Description | Stack |
+| Project | What it does | Stack |
 |---|---|---|
-| 🛰️ **[KEV Digest](https://github.com/eduolihez/kev-digest)** | Watches the CISA KEV catalog daily: flags confirmed actively-exploited vulnerabilities, marks the ones used in ransomware, and keeps a versioned record. No dependencies, runs on GitHub Actions. | Python · GitHub Actions |
-| 📊 **[Vision One CREM Report Generator](https://github.com/eduolihez/vision-one-crem-report-generator)** | Generates risk and exposure reports from Trend Vision One, enriched with NVD, KEV and EPSS data, as interactive HTML, Word and PDF. | Python · pandas · Flask |
-| 🛡️ **[Blue Team Hub](https://github.com/eduolihez/eduolihez.github.io)** | Client-side cybersecurity tools + [KEV Watch](https://eduolihez.github.io/tools/kev-watch), daily automated monitoring (GitHub Actions) of the CISA KEV catalog. | Astro · TailwindCSS |
-| 🔐 **[Password Centinel](https://chromewebstore.google.com/detail/password-sentinel-mejorad/fiephcocbhccfidlfnklglonoplmggcl)** | 100% local password manager: AES-256-GCM, TOTP/2FA, HIBP check via k-anonymity. | JavaScript · WebCrypto |
-| 🦊 **[NorthGate Browser](https://github.com/eduolihez/northgate-browser)** | Mullvad/Firefox fork with on-device phishing detection via ONNX/Rust, no telemetry. | Rust · ONNX · JavaScript |
-
-</details>
+| **[Vigía](https://github.com/eduolihez/vigia)** | External attack surface OSINT agent driven by a local LLM (Ollama). Every finding carries its evidence, and risk is scored with CVSS, CISA KEV and EPSS. | Python · FastAPI · Next.js |
+| **[LLM Chatbot Pentest](https://github.com/eduolihez/llm-chatbot-pentest)** | Autonomous red-teaming for LLM chatbots against the OWASP Top 10 (LLM), with a reproducible report. Authorized use only. | Python · PyRIT |
+| **[PhishLab](https://github.com/eduolihez/phishlab)** | Template library for authorized phishing simulations, with GoPhish export and no dependencies. | HTML |
+| **[KEV Digest](https://github.com/eduolihez/kev-digest)** | Checks the CISA KEV catalog every three hours, flags vulnerabilities used in ransomware and keeps a versioned record. | Python · GitHub Actions |
+| **[NorthGate Browser](https://github.com/eduolihez/northgate-browser)** | Mullvad/Firefox fork with on-device phishing detection (ONNX) and no telemetry. | JavaScript · ONNX |
+| **[eduolihez.com](https://github.com/eduolihez/eduolihez.com)** | Trilingual (ES/EN/CA) portfolio and blog: static Astro and a custom PHP/MySQL API. | Astro · TypeScript · PHP |
 
 <details>
-<summary><b>🛠️ Tools and applications</b></summary>
+<summary><b>More projects</b></summary>
 <br>
 
-| Project | Description | Stack |
+| Project | What it does | Stack |
 |---|---|---|
-| 🌐 **[eduolihez.com](https://github.com/eduolihez/eduolihez.com)** | Trilingual (ES/EN/CA) portfolio and blog — static Astro + a custom PHP/MySQL API. | Astro · TypeScript · PHP |
-| 🔑 **[BinCat](https://github.com/eduolihez/bincat)** | Flask SDK and dashboard to generate, validate and revoke Fernet/JWT tokens securely. | Python · Flask · Cryptography |
-| 🌊 **[Dewi App](https://github.com/eduolihez/hackathon-dewi)** | Winning prototype of the 8th TecnoCampus Hackathon for real-time water consumption monitoring. | Next.js · TypeScript |
+| **[Phishing Triage](https://github.com/eduolihez/phishing-triage)** | Phishing triage by classifier disagreement: measures how much mail an analyst can stop reviewing without letting cases through. | Python |
+| **[Vision One CREM Report Generator](https://github.com/eduolihez/vision-one-crem-report-generator)** | Unofficial risk and exposure report generator for Trend Micro Vision One, enriched with NVD, KEV and EPSS. | Python · pandas |
+| **[Blue Team Hub](https://github.com/eduolihez/eduolihez.github.io)** | Cybersecurity tools and incident-response playbooks that run in the browser. | Astro |
+| **[Password Centinel](https://chromewebstore.google.com/detail/password-sentinel-mejorad/fiephcocbhccfidlfnklglonoplmggcl)** | 100% local password manager: AES-256-GCM, TOTP and HIBP checks via k-anonymity. | JavaScript · WebCrypto |
+| **[PromptMaster](https://eduolihez.com/projects/promptmaster/)** | Structured prompt-engineering extension for ChatGPT, Claude and Gemini (closed source). | Browser extension |
+
+Archived: [BinCat](https://github.com/eduolihez/bincat) (Flask SDK and dashboard for Fernet/JWT tokens) and [Dewi App](https://github.com/eduolihez/hackathon-dewi) (winning prototype of the 8th TecnoCampus Hackathon).
 
 </details>
 
-<details>
-<summary><b>📦 Closed-source projects</b></summary>
-<br>
-
-* 🤖 **[PromptMaster](https://eduolihez.com/projects/promptmaster/)** — Structured prompt-engineering extension for ChatGPT, Claude and Gemini.
-
-</details>
-
----
-
-### 🎓 Featured Certifications
+## Certifications
 
 <details>
-<summary><b>🔎 View verified badges</b></summary>
+<summary><b>View verified badges</b></summary>
 <br>
 
 | Badge | Certification |
 |:---:|---|
-| <a href="https://www.credly.com/badges/d211824c-9076-4d47-a3e4-df212f541969"><img src="https://images.credly.com/size/110x110/images/20082fc1-94af-4773-9df0-28856b566748/image.png" width="64" alt="Fortinet Certified Associate Cybersecurity" /></a> | 🛡️ **[Fortinet Certified Associate Cybersecurity](https://www.credly.com/badges/d211824c-9076-4d47-a3e4-df212f541969)** — Associate-level network security certification. |
-| <a href="https://www.credly.com/badges/9a8e25b3-ca1d-4010-ba2e-59378b3eb668"><img src="https://images.credly.com/size/110x110/images/7ca06297-1543-4ed2-b9fc-7f0af8635700/blob" width="64" alt="Fortinet NSE 3 Certified in Cybersecurity" /></a> | 🛡️ **[Fortinet NSE 3 Certified in Cybersecurity](https://www.credly.com/badges/9a8e25b3-ca1d-4010-ba2e-59378b3eb668)** — Network Security Expert, level 3. |
-| <a href="https://www.credly.com/badges/3010ded8-d149-438c-b041-0da42fc58d09"><img src="https://images.credly.com/size/110x110/images/4136ced8-75d5-4afb-8677-40b6236e2672/azure-ai-fundamentals-600x600.png" width="64" alt="Microsoft Certified: Azure AI Fundamentals" /></a> | ☁️ **[Microsoft Certified: Azure AI Fundamentals](https://www.credly.com/badges/3010ded8-d149-438c-b041-0da42fc58d09)** — Cloud infrastructure and machine learning applied to security. |
-| <a href="https://www.linkedin.com/in/eduolihez/details/certifications/"><img src="https://img.shields.io/badge/Trend_Micro-D71920?style=flat-square&logoColor=white" width="120" alt="Trend Micro Vision One" /></a> | 🔒 **[Trend Micro Vision One](https://www.linkedin.com/in/eduolihez/details/certifications/)** — SecOps, AI Security, Threat Intelligence and Cloud Security. |
+| <a href="https://www.credly.com/badges/d211824c-9076-4d47-a3e4-df212f541969"><img src="https://images.credly.com/size/110x110/images/20082fc1-94af-4773-9df0-28856b566748/image.png" width="64" alt="Fortinet Certified Associate Cybersecurity" /></a> | **[Fortinet Certified Associate Cybersecurity](https://www.credly.com/badges/d211824c-9076-4d47-a3e4-df212f541969)**: associate-level network security. |
+| <a href="https://www.credly.com/badges/9a8e25b3-ca1d-4010-ba2e-59378b3eb668"><img src="https://images.credly.com/size/110x110/images/7ca06297-1543-4ed2-b9fc-7f0af8635700/blob" width="64" alt="Fortinet NSE 3 Certified in Cybersecurity" /></a> | **[Fortinet NSE 3 Certified in Cybersecurity](https://www.credly.com/badges/9a8e25b3-ca1d-4010-ba2e-59378b3eb668)**: Network Security Expert, level 3. |
+| <a href="https://www.credly.com/badges/3010ded8-d149-438c-b041-0da42fc58d09"><img src="https://images.credly.com/size/110x110/images/4136ced8-75d5-4afb-8677-40b6236e2672/azure-ai-fundamentals-600x600.png" width="64" alt="Microsoft Certified: Azure AI Fundamentals" /></a> | **[Microsoft Certified: Azure AI Fundamentals](https://www.credly.com/badges/3010ded8-d149-438c-b041-0da42fc58d09)**: cloud and machine learning applied to security. |
 
-📜 Full, verifiable list on **[Credly](https://www.credly.com/users/eduolihez)**.
+I also hold the Trend Micro Vision One certifications (SecOps, AI Security, Threat Intelligence and Cloud Security), listed on [LinkedIn](https://www.linkedin.com/in/eduolihez/details/certifications/). The full verifiable list is on [Credly](https://www.credly.com/users/eduolihez).
 
 </details>
 
----
+## Contact
 
-### 📬 Connect
-* 💼 Professional background on **[LinkedIn](https://www.linkedin.com/in/eduolihez/)**.
-* 🌐 Portfolio, blog and write-ups at **[eduolihez.com](https://eduolihez.com)**.
-* ✉️ Direct contact: **[eduardo@eduolihez.com](mailto:eduardo@eduolihez.com)**.
+Write to [eduardo@eduolihez.com](mailto:eduardo@eduolihez.com) or see my background on [LinkedIn](https://www.linkedin.com/in/eduolihez/). Write-ups and the blog live at [eduolihez.com](https://eduolihez.com).
