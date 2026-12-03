@@ -49,7 +49,7 @@ Analista de seguridad especializado en detección de amenazas, respuesta a incid
 | 🛰️ **[KEV Digest](https://github.com/eduolihez/kev-digest)** | Vigila cada día el catálogo CISA KEV: detecta las vulnerabilidades con explotación activa confirmada, marca las usadas en ransomware y deja un registro versionado. Sin dependencias, sobre GitHub Actions. | Python · GitHub Actions |
 | 📊 **[Vision One CREM Report Generator](https://github.com/eduolihez/vision-one-crem-report-generator)** | Genera informes de riesgo y exposición desde Trend Vision One, enriquecidos con NVD, KEV y EPSS, en HTML interactivo, Word y PDF. | Python · pandas · Flask |
 | 🛡️ **[Blue Team Hub](https://github.com/eduolihez/eduolihez.github.io)** | Herramientas de ciberseguridad client-side + [KEV Watch](https://eduolihez.github.io/tools/kev-watch), vigilancia diaria automatizada (GitHub Actions) del catálogo CISA KEV. | Astro · TailwindCSS |
-| 🔐 **[Password Centinel](https://github.com/eduolihez/password-centinel)** | Gestor de contraseñas 100% local: AES-256-GCM, TOTP/2FA, chequeo HIBP por k-anonimato. | JavaScript · WebCrypto |
+| 🔐 **[Password Centinel](https://chromewebstore.google.com/detail/password-sentinel-mejorad/fiephcocbhccfidlfnklglonoplmggcl)** | Gestor de contraseñas 100% local: AES-256-GCM, TOTP/2FA, chequeo HIBP por k-anonimato. | JavaScript · WebCrypto |
 | 🦊 **[NorthGate Browser](https://github.com/eduolihez/northgate-browser)** | Fork de Mullvad/Firefox con detección de phishing on-device vía ONNX/Rust, sin telemetría. | Rust · ONNX · JavaScript |
 
 </details>
@@ -61,8 +61,8 @@ Analista de seguridad especializado en detección de amenazas, respuesta a incid
 | Proyecto | Descripción | Stack |
 |---|---|---|
 | 🌐 **[eduolihez.com](https://github.com/eduolihez/eduolihez.com)** | Portfolio y blog trilingüe (ES/EN/CA) — Astro estático + API propia en PHP/MySQL. | Astro · TypeScript · PHP |
-| 🔑 **[BinCat](https://github.com/eduolihez/BinCat)** | SDK y dashboard Flask para generar, validar y revocar tokens Fernet/JWT de forma segura. | Python · Flask · Cryptography |
-| 🌊 **[Dewi App](https://github.com/eduolihez/hackathon-Dewi)** | Prototipo ganador de la 8ª Hackathon TecnoCampus para monitorizar el consumo de agua en tiempo real. | Next.js · TypeScript |
+| 🔑 **[BinCat](https://github.com/eduolihez/bincat)** | SDK y dashboard Flask para generar, validar y revocar tokens Fernet/JWT de forma segura. | Python · Flask · Cryptography |
+| 🌊 **[Dewi App](https://github.com/eduolihez/hackathon-dewi)** | Prototipo ganador de la 8ª Hackathon TecnoCampus para monitorizar el consumo de agua en tiempo real. | Next.js · TypeScript |
 
 </details>
 
