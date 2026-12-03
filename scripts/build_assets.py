@@ -36,20 +36,12 @@ def banner(t, lang):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 300" width="1280" height="300" role="img" aria-label="Eduardo Olivares Hernández. {escape(sub)}">
 <defs>
 <pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="{c["grid"]}" stroke-width="1"/></pattern>
-<linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="{c["bg"]}" stop-opacity="0"/><stop offset=".6" stop-color="{c["bg"]}" stop-opacity="0"/><stop offset="1" stop-color="{c["bg"]}" stop-opacity=".0"/></linearGradient>
-<linearGradient id="sweepg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{c["accent"]}" stop-opacity="0"/><stop offset="1" stop-color="{c["accent"]}" stop-opacity=".35"/></linearGradient>
-<style>
-.sweep{{transform-origin:{cx}px {cy}px;animation:spin 14s linear infinite}}
-@keyframes spin{{to{{transform:rotate(360deg)}}}}
-@media (prefers-reduced-motion:reduce){{.sweep{{animation:none}}}}
-</style>
 </defs>
 <rect width="1280" height="300" rx="14" fill="{c["bg"]}"/>
 <rect width="1280" height="300" rx="14" fill="url(#g)"/>
 <rect x=".75" y=".75" width="1278.5" height="298.5" rx="13.5" fill="none" stroke="{c["border"]}" stroke-width="1.5"/>
 {rings}
 <path d="M{cx-140} {cy}H{cx+140}M{cx} {cy-140}V{cy+140}" stroke="{c["border"]}" stroke-width="1.5"/>
-<path class="sweep" d="M{cx} {cy}L{cx+140} {cy}A140 140 0 0 0 {cx+140*0.8660:.1f} {cy-70}Z" fill="url(#sweepg)"/>
 {dots}
 <circle cx="{cx}" cy="{cy}" r="5" fill="{c["accent"]}"/>
 <rect x="72" y="86" width="44" height="4" rx="2" fill="{c["accent"]}"/>
