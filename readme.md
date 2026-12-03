@@ -40,7 +40,7 @@ Analista de seguridad centrado en detección de amenazas, respuesta a incidentes
 
 | Proyecto | Qué hace | Stack |
 |---|---|---|
-| **[Phishing Triage](https://github.com/eduolihez/phishing-triage)** | Triaje de phishing por desacuerdo entre clasificadores: mide cuánto correo puede dejar de revisar un analista sin dejar escapar casos. | Python |
+| **[Phishing Triage](https://github.com/eduolihez/phishing-triage)** | Triaje de phishing por desacuerdo entre clasificadores. Mide cuánto correo puede dejar de revisar un analista sin dejar escapar casos. | Python |
 | **[Vision One CREM Report Generator](https://github.com/eduolihez/vision-one-crem-report-generator)** | Generador no oficial de informes de riesgo y exposición para Trend Micro Vision One, enriquecido con NVD, KEV y EPSS. | Python · pandas |
 | **[Blue Team Hub](https://github.com/eduolihez/eduolihez.github.io)** | Herramientas de ciberseguridad y playbooks de respuesta a incidentes que corren en el navegador. | Astro |
 | **[Password Centinel](https://chromewebstore.google.com/detail/password-sentinel-mejorad/fiephcocbhccfidlfnklglonoplmggcl)** | Gestor de contraseñas 100 % local: AES-256-GCM, TOTP y chequeo HIBP por k-anonimato. | JavaScript · WebCrypto |
@@ -58,9 +58,9 @@ Archivados: [BinCat](https://github.com/eduolihez/bincat) (SDK y panel Flask par
 
 | Insignia | Certificación |
 |:---:|---|
-| <a href="https://www.credly.com/badges/d211824c-9076-4d47-a3e4-df212f541969"><img src="https://images.credly.com/size/110x110/images/20082fc1-94af-4773-9df0-28856b566748/image.png" width="64" alt="Fortinet Certified Associate Cybersecurity" /></a> | **[Fortinet Certified Associate Cybersecurity](https://www.credly.com/badges/d211824c-9076-4d47-a3e4-df212f541969)**: nivel asociado en ciberseguridad de red. |
-| <a href="https://www.credly.com/badges/9a8e25b3-ca1d-4010-ba2e-59378b3eb668"><img src="https://images.credly.com/size/110x110/images/7ca06297-1543-4ed2-b9fc-7f0af8635700/blob" width="64" alt="Fortinet NSE 3 Certified in Cybersecurity" /></a> | **[Fortinet NSE 3 Certified in Cybersecurity](https://www.credly.com/badges/9a8e25b3-ca1d-4010-ba2e-59378b3eb668)**: Network Security Expert, nivel 3. |
-| <a href="https://www.credly.com/badges/3010ded8-d149-438c-b041-0da42fc58d09"><img src="https://images.credly.com/size/110x110/images/4136ced8-75d5-4afb-8677-40b6236e2672/azure-ai-fundamentals-600x600.png" width="64" alt="Microsoft Certified: Azure AI Fundamentals" /></a> | **[Microsoft Certified: Azure AI Fundamentals](https://www.credly.com/badges/3010ded8-d149-438c-b041-0da42fc58d09)**: cloud y machine learning aplicado a seguridad. |
+| <a href="https://www.credly.com/badges/d211824c-9076-4d47-a3e4-df212f541969"><img src="https://images.credly.com/size/110x110/images/20082fc1-94af-4773-9df0-28856b566748/image.png" width="64" alt="Fortinet Certified Associate Cybersecurity" /></a> | **[Fortinet Certified Associate Cybersecurity](https://www.credly.com/badges/d211824c-9076-4d47-a3e4-df212f541969)**. Nivel asociado en ciberseguridad de red. |
+| <a href="https://www.credly.com/badges/9a8e25b3-ca1d-4010-ba2e-59378b3eb668"><img src="https://images.credly.com/size/110x110/images/7ca06297-1543-4ed2-b9fc-7f0af8635700/blob" width="64" alt="Fortinet NSE 3 Certified in Cybersecurity" /></a> | **[Fortinet NSE 3 Certified in Cybersecurity](https://www.credly.com/badges/9a8e25b3-ca1d-4010-ba2e-59378b3eb668)**. Network Security Expert, nivel 3. |
+| <a href="https://www.credly.com/badges/3010ded8-d149-438c-b041-0da42fc58d09"><img src="https://images.credly.com/size/110x110/images/4136ced8-75d5-4afb-8677-40b6236e2672/azure-ai-fundamentals-600x600.png" width="64" alt="Microsoft Certified: Azure AI Fundamentals" /></a> | **[Microsoft Certified: Azure AI Fundamentals](https://www.credly.com/badges/3010ded8-d149-438c-b041-0da42fc58d09)**. Cloud y machine learning aplicado a seguridad. |
 
 También tengo las certificaciones de Trend Micro Vision One (SecOps, AI Security, Threat Intelligence y Cloud Security), visibles en [LinkedIn](https://www.linkedin.com/in/eduolihez/details/certifications/). El listado completo y verificable está en [Credly](https://www.credly.com/users/eduolihez).
 

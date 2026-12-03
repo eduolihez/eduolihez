@@ -82,46 +82,40 @@ def skills(t):
     for i, row in enumerate(rows):
         for x, s, w in row:
             body += (f'<rect x="{x+1}" y="{i*54+1}" width="{w}" height="42" rx="9" fill="{c["surface"]}" stroke="{c["border"]}" stroke-width="1.5"/>'
-                     f'<rect x="{x+1}" y="{i*54+1}" width="5" height="42" rx="2.5" fill="{c["accent"]}"/>'
                      f'<text x="{x+w/2+3}" y="{i*54+28}" text-anchor="middle" font-family="{MONO}" font-size="18" fill="{c["text"]}">{escape(s)}</text>')
     h = len(rows) * 54 - 10
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {maxw+4} {h}" width="{maxw+4}" height="{h}" role="img" '
             f'aria-label="{escape(", ".join(SKILLS))}">{body}</svg>\n')
 
 CARDS = {
- "vigia": ("Vigía", "EASM · OSINT", "Python · FastAPI · Next.js · Ollama",
+ "vigia": ("Vigía", "Python · FastAPI · Next.js · Ollama",
    {"es": ("Agente OSINT de superficie de ataque con LLM local.", "Cada hallazgo lleva su evidencia; riesgo con CVSS, KEV y EPSS."),
     "en": ("Attack surface OSINT agent with a local LLM.", "Every finding carries evidence; risk from CVSS, KEV and EPSS.")}),
- "llm-chatbot-pentest": ("LLM Chatbot Pentest", "RED TEAM", "Python · PyRIT",
+ "llm-chatbot-pentest": ("LLM Chatbot Pentest", "Python · PyRIT",
    {"es": ("Red teaming autónomo de chatbots LLM (OWASP Top 10).", "Informe reproducible. Solo uso autorizado."),
     "en": ("Autonomous red teaming for LLM chatbots (OWASP Top 10).", "Reproducible report. Authorized use only.")}),
- "phishlab": ("PhishLab", "PHISHING", "HTML · GoPhish",
+ "phishlab": ("PhishLab", "HTML · GoPhish",
    {"es": ("Plantillas para simulaciones de phishing autorizadas.", "Exporta a GoPhish y no tiene dependencias."),
     "en": ("Templates for authorized phishing simulations.", "Exports to GoPhish and has no dependencies.")}),
- "kev-digest": ("KEV Digest", "THREAT INTEL", "Python · GitHub Actions",
+ "kev-digest": ("KEV Digest", "Python · GitHub Actions",
    {"es": ("Vigila el catálogo CISA KEV cada tres horas.", "Marca lo usado en ransomware y guarda el registro."),
     "en": ("Watches the CISA KEV catalog every three hours.", "Flags ransomware use and keeps a versioned record.")}),
- "northgate-browser": ("NorthGate Browser", "PRIVACIDAD", "Rust · ONNX · JavaScript",
+ "northgate-browser": ("NorthGate Browser", "Rust · ONNX · JavaScript",
    {"es": ("Fork de Mullvad/Firefox con detección de phishing", "en el propio dispositivo (ONNX), sin telemetría."),
     "en": ("Mullvad/Firefox fork with on-device phishing", "detection (ONNX) and no telemetry.")}),
- "eduolihez-com": ("eduolihez.com", "PORTFOLIO", "Astro · TypeScript · PHP",
+ "eduolihez-com": ("eduolihez.com", "Astro · TypeScript · PHP",
    {"es": ("Portfolio y blog trilingüe (ES/EN/CA).", "Astro estático y API propia en PHP/MySQL."),
     "en": ("Trilingual portfolio and blog (ES/EN/CA).", "Static Astro and a custom PHP/MySQL API.")}),
 }
 
 def card(t, slug, lang):
-    c = THEMES[t]; name, kind, stack, desc = CARDS[slug]
-    if lang == "en" and slug == "northgate-browser": kind = "PRIVACY"
+    c = THEMES[t]; name, stack, desc = CARDS[slug]
     lines = textwrap.wrap(" ".join(desc[lang]), width=40)[:3]
-    kw = int(len(kind) * 8 + 20)
     txt = "".join(f'<text x="24" y="{86+i*22}" font-family="{SANS}" font-size="14.5" fill="{c["text"] if i == 0 else c["muted"]}">{escape(l)}</text>'
                   for i, l in enumerate(lines))
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 176" width="400" height="176" role="img" aria-label="{escape(name)}: {escape(" ".join(desc[lang]))}">
 <rect x=".75" y=".75" width="398.5" height="174.5" rx="12" fill="{c["surface"]}" stroke="{c["border"]}" stroke-width="1.5"/>
-<rect x="0" y="22" width="5" height="132" rx="2.5" fill="{c["accent"]}"/>
 <text x="24" y="46" font-family="{SANS}" font-size="21" font-weight="700" fill="{c["text"]}">{escape(name)}</text>
-<rect x="{378-kw}" y="26" width="{kw}" height="22" rx="11" fill="none" stroke="{c["accent"]}" stroke-width="1.2"/>
-<text x="{378-kw/2}" y="41" text-anchor="middle" font-family="{MONO}" font-size="10.5" font-weight="600" letter-spacing=".5" fill="{c["accent"]}">{escape(kind)}</text>
 {txt}
 <text x="24" y="156" font-family="{MONO}" font-size="12.5" fill="{c["accent"]}">{escape(stack)}</text>
 </svg>

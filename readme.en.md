@@ -40,7 +40,7 @@ Security analyst focused on threat detection, incident response and automation w
 
 | Project | What it does | Stack |
 |---|---|---|
-| **[Phishing Triage](https://github.com/eduolihez/phishing-triage)** | Phishing triage by classifier disagreement: measures how much mail an analyst can stop reviewing without letting cases through. | Python |
+| **[Phishing Triage](https://github.com/eduolihez/phishing-triage)** | Phishing triage by classifier disagreement. Measures how much mail an analyst can stop reviewing without letting cases through. | Python |
 | **[Vision One CREM Report Generator](https://github.com/eduolihez/vision-one-crem-report-generator)** | Unofficial risk and exposure report generator for Trend Micro Vision One, enriched with NVD, KEV and EPSS. | Python · pandas |
 | **[Blue Team Hub](https://github.com/eduolihez/eduolihez.github.io)** | Cybersecurity tools and incident-response playbooks that run in the browser. | Astro |
 | **[Password Centinel](https://chromewebstore.google.com/detail/password-sentinel-mejorad/fiephcocbhccfidlfnklglonoplmggcl)** | 100% local password manager: AES-256-GCM, TOTP and HIBP checks via k-anonymity. | JavaScript · WebCrypto |
@@ -58,9 +58,9 @@ Archived: [BinCat](https://github.com/eduolihez/bincat) (Flask SDK and dashboard
 
 | Badge | Certification |
 |:---:|---|
-| <a href="https://www.credly.com/badges/d211824c-9076-4d47-a3e4-df212f541969"><img src="https://images.credly.com/size/110x110/images/20082fc1-94af-4773-9df0-28856b566748/image.png" width="64" alt="Fortinet Certified Associate Cybersecurity" /></a> | **[Fortinet Certified Associate Cybersecurity](https://www.credly.com/badges/d211824c-9076-4d47-a3e4-df212f541969)**: associate-level network security. |
-| <a href="https://www.credly.com/badges/9a8e25b3-ca1d-4010-ba2e-59378b3eb668"><img src="https://images.credly.com/size/110x110/images/7ca06297-1543-4ed2-b9fc-7f0af8635700/blob" width="64" alt="Fortinet NSE 3 Certified in Cybersecurity" /></a> | **[Fortinet NSE 3 Certified in Cybersecurity](https://www.credly.com/badges/9a8e25b3-ca1d-4010-ba2e-59378b3eb668)**: Network Security Expert, level 3. |
-| <a href="https://www.credly.com/badges/3010ded8-d149-438c-b041-0da42fc58d09"><img src="https://images.credly.com/size/110x110/images/4136ced8-75d5-4afb-8677-40b6236e2672/azure-ai-fundamentals-600x600.png" width="64" alt="Microsoft Certified: Azure AI Fundamentals" /></a> | **[Microsoft Certified: Azure AI Fundamentals](https://www.credly.com/badges/3010ded8-d149-438c-b041-0da42fc58d09)**: cloud and machine learning applied to security. |
+| <a href="https://www.credly.com/badges/d211824c-9076-4d47-a3e4-df212f541969"><img src="https://images.credly.com/size/110x110/images/20082fc1-94af-4773-9df0-28856b566748/image.png" width="64" alt="Fortinet Certified Associate Cybersecurity" /></a> | **[Fortinet Certified Associate Cybersecurity](https://www.credly.com/badges/d211824c-9076-4d47-a3e4-df212f541969)**. Associate-level network security. |
+| <a href="https://www.credly.com/badges/9a8e25b3-ca1d-4010-ba2e-59378b3eb668"><img src="https://images.credly.com/size/110x110/images/7ca06297-1543-4ed2-b9fc-7f0af8635700/blob" width="64" alt="Fortinet NSE 3 Certified in Cybersecurity" /></a> | **[Fortinet NSE 3 Certified in Cybersecurity](https://www.credly.com/badges/9a8e25b3-ca1d-4010-ba2e-59378b3eb668)**. Network Security Expert, level 3. |
+| <a href="https://www.credly.com/badges/3010ded8-d149-438c-b041-0da42fc58d09"><img src="https://images.credly.com/size/110x110/images/4136ced8-75d5-4afb-8677-40b6236e2672/azure-ai-fundamentals-600x600.png" width="64" alt="Microsoft Certified: Azure AI Fundamentals" /></a> | **[Microsoft Certified: Azure AI Fundamentals](https://www.credly.com/badges/3010ded8-d149-438c-b041-0da42fc58d09)**. Cloud and machine learning applied to security. |
 
 I also hold the Trend Micro Vision One certifications (SecOps, AI Security, Threat Intelligence and Cloud Security), listed on [LinkedIn](https://www.linkedin.com/in/eduolihez/details/certifications/). The full verifiable list is on [Credly](https://www.credly.com/users/eduolihez).
 
