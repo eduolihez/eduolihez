@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 176" width="400" height="176" role="img" aria-label="PhishLab: Plantillas para simulaciones de phishing autorizadas. Exporta a GoPhish y no tiene dependencias.">
+<rect x=".75" y=".75" width="398.5" height="174.5" rx="12" fill="#1c0f14" stroke="#3a1a24" stroke-width="1.5"/>
+<rect x="0" y="22" width="5" height="132" rx="2.5" fill="#c9456a"/>
+<text x="24" y="46" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#f2e6e9">PhishLab</text>
+<rect x="294" y="26" width="84" height="22" rx="11" fill="none" stroke="#c9456a" stroke-width="1.2"/>
+<text x="336.0" y="41" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600" letter-spacing=".5" fill="#c9456a">PHISHING</text>
+<text x="24" y="86" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" fill="#f2e6e9">Plantillas para simulaciones de phishing</text><text x="24" y="108" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" fill="#b39aa2">autorizadas. Exporta a GoPhish y no</text><text x="24" y="130" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" fill="#b39aa2">tiene dependencias.</text>
+<text x="24" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#c9456a">HTML · GoPhish</text>
+</svg>

@@ -1,15 +1,12 @@
-<h1 align="center">Eduardo Olivares Hernández</h1>
-
 <p align="center">
-  <b>SOC Analyst · Blue Team · AI-driven threat detection</b><br>
-  <sub>Badalona · Barcelona</sub>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-en-dark.svg"><img src="assets/banner-en-light.svg" alt="Eduardo Olivares Hernández. SOC Analyst · Blue Team · AI-driven threat detection" width="100%"></picture>
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/eduolihez/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="https://eduolihez.com"><img src="https://img.shields.io/badge/Portfolio-10B981?style=for-the-badge&logo=astro&logoColor=white" alt="Portfolio" /></a>
-  <a href="https://www.credly.com/users/eduolihez"><img src="https://img.shields.io/badge/Credly-FF6B00?style=for-the-badge&logo=credly&logoColor=white" alt="Credly" /></a>
-  <a href="mailto:eduardo@eduolihez.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+  <a href="https://www.linkedin.com/in/eduolihez/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-linkedin-dark.svg"><img src="assets/pill-linkedin-light.svg" alt="LinkedIn" height="38"></picture></a>
+  <a href="https://eduolihez.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-portfolio-dark.svg"><img src="assets/pill-portfolio-light.svg" alt="Portfolio" height="38"></picture></a>
+  <a href="https://www.credly.com/users/eduolihez"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-credly-dark.svg"><img src="assets/pill-credly-light.svg" alt="Credly" height="38"></picture></a>
+  <a href="mailto:eduardo@eduolihez.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-email-dark.svg"><img src="assets/pill-email-light.svg" alt="Email" height="38"></picture></a>
 </p>
 
 <p align="center">
@@ -20,16 +17,22 @@
 
 Security analyst focused on threat detection, incident response and automation with Python. I work daily with XDR and SIEM (Trend Micro Vision One), Fortinet (FortiGate and FortiAnalyzer) and Active Directory, and I use AI for threat investigation and phishing analysis. I hold certifications from Fortinet (NSE), Microsoft and Trend Micro.
 
+## Stack
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" alt="Trend Vision One, Defender XDR, Microsoft Sentinel, Entra ID, Fortinet, Active Directory, KQL, Sigma, Python, TypeScript, Astro, Docker, Ollama" width="92%"></picture>
+</p>
+
 ## Featured projects
 
-| Project | What it does | Stack |
-|---|---|---|
-| **[Vigía](https://github.com/eduolihez/vigia)** | External attack surface OSINT agent driven by a local LLM (Ollama). Every finding carries its evidence, and risk is scored with CVSS, CISA KEV and EPSS. | Python · FastAPI · Next.js |
-| **[LLM Chatbot Pentest](https://github.com/eduolihez/llm-chatbot-pentest)** | Autonomous red-teaming for LLM chatbots against the OWASP Top 10 (LLM), with a reproducible report. Authorized use only. | Python · PyRIT |
-| **[PhishLab](https://github.com/eduolihez/phishlab)** | Template library for authorized phishing simulations, with GoPhish export and no dependencies. | HTML |
-| **[KEV Digest](https://github.com/eduolihez/kev-digest)** | Checks the CISA KEV catalog every three hours, flags vulnerabilities used in ransomware and keeps a versioned record. | Python · GitHub Actions |
-| **[NorthGate Browser](https://github.com/eduolihez/northgate-browser)** | Mullvad/Firefox fork with on-device phishing detection (ONNX) and no telemetry. | JavaScript · ONNX |
-| **[eduolihez.com](https://github.com/eduolihez/eduolihez.com)** | Trilingual (ES/EN/CA) portfolio and blog: static Astro and a custom PHP/MySQL API. | Astro · TypeScript · PHP |
+<p align="center">
+  <a href="https://github.com/eduolihez/vigia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-en-vigia-dark.svg"><img src="assets/card-en-vigia-light.svg" alt="Vigía" width="49%"></picture></a>
+  <a href="https://github.com/eduolihez/llm-chatbot-pentest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-en-llm-chatbot-pentest-dark.svg"><img src="assets/card-en-llm-chatbot-pentest-light.svg" alt="LLM Chatbot Pentest" width="49%"></picture></a>
+  <a href="https://github.com/eduolihez/phishlab"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-en-phishlab-dark.svg"><img src="assets/card-en-phishlab-light.svg" alt="PhishLab" width="49%"></picture></a>
+  <a href="https://github.com/eduolihez/kev-digest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-en-kev-digest-dark.svg"><img src="assets/card-en-kev-digest-light.svg" alt="KEV Digest" width="49%"></picture></a>
+  <a href="https://github.com/eduolihez/northgate-browser"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-en-northgate-browser-dark.svg"><img src="assets/card-en-northgate-browser-light.svg" alt="NorthGate Browser" width="49%"></picture></a>
+  <a href="https://github.com/eduolihez/eduolihez.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-en-eduolihez-com-dark.svg"><img src="assets/card-en-eduolihez-com-light.svg" alt="eduolihez.com" width="49%"></picture></a>
+</p>
 
 <details>
 <summary><b>More projects</b></summary>
