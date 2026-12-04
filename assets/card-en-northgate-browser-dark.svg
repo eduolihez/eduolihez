@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 176" width="400" height="176" role="img" aria-label="NorthGate Browser: Mullvad/Firefox fork with on-device phishing detection (ONNX) and no telemetry.">
-<rect x=".75" y=".75" width="398.5" height="174.5" rx="12" fill="#1c0f14" stroke="#3a1a24" stroke-width="1.5"/>
-<text x="24" y="46" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#f2e6e9">NorthGate Browser</text>
-<text x="24" y="86" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" fill="#f2e6e9">Mullvad/Firefox fork with on-device</text><text x="24" y="108" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" fill="#b39aa2">phishing detection (ONNX) and no</text><text x="24" y="130" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" fill="#b39aa2">telemetry.</text>
-<text x="24" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#c9456a">Rust · ONNX · JavaScript</text>
-</svg>

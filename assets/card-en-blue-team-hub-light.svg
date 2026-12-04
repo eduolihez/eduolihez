@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 176" width="400" height="176" role="img" aria-label="Blue Team Hub: Seven SOC tools that run in the browser. No data leaves your machine.">
+<rect x=".75" y=".75" width="398.5" height="174.5" rx="12" fill="#ffffff" stroke="#e3c9d0" stroke-width="1.5"/>
+<text x="24" y="46" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#2a1217">Blue Team Hub</text>
+<text x="24" y="86" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" fill="#2a1217">Seven SOC tools that run in the browser.</text><text x="24" y="108" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" fill="#6e5158">No data leaves your machine.</text>
+<text x="24" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#a62a47">Astro · TypeScript</text>
+</svg>

@@ -1,5 +1,5 @@
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-es-dark.svg"><img src="assets/banner-es-light.svg" alt="Eduardo Olivares Hernández. SOC Analyst · Blue Team · Detección de amenazas con IA" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-es-dark.svg"><img src="assets/banner-es-light.svg" alt="Eduardo Olivares Hernández. SOC Analyst · Cloud Security & IAM · AI Security" width="100%"></picture>
 </p>
 
 <p align="center">
@@ -15,7 +15,7 @@
 
 ## Sobre mí
 
-Analista de seguridad centrado en detección de amenazas, respuesta a incidentes y automatización con Python. Trabajo a diario con XDR y SIEM (Trend Micro Vision One), Fortinet (FortiGate y FortiAnalyzer) y Active Directory, y uso IA para investigar amenazas y analizar phishing. Tengo certificaciones de Fortinet (NSE), Microsoft y Trend Micro.
+Analista SOC en Dagram. Hago el triaje diario de alertas en Trend Vision One, automatizo con Python los informes de amenazas y vulnerabilidades, y trabajo con Fortinet, Microsoft Entra ID y Active Directory. En mi tiempo libre construyo herramientas de Blue Team y de seguridad de la IA, todas en abierto. Tengo certificaciones de Fortinet, Microsoft y TrendAI.
 
 ## Stack
 
@@ -28,10 +28,10 @@ Analista de seguridad centrado en detección de amenazas, respuesta a incidentes
 <p align="center">
   <a href="https://github.com/eduolihez/vigia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-vigia-dark.svg"><img src="assets/card-es-vigia-light.svg" alt="Vigía" width="49%"></picture></a>
   <a href="https://github.com/eduolihez/llm-chatbot-pentest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-llm-chatbot-pentest-dark.svg"><img src="assets/card-es-llm-chatbot-pentest-light.svg" alt="LLM Chatbot Pentest" width="49%"></picture></a>
-  <a href="https://github.com/eduolihez/phishlab"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-phishlab-dark.svg"><img src="assets/card-es-phishlab-light.svg" alt="PhishLab" width="49%"></picture></a>
+  <a href="https://github.com/eduolihez/phishing-triage"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-phishing-triage-dark.svg"><img src="assets/card-es-phishing-triage-light.svg" alt="Phishing Triage" width="49%"></picture></a>
   <a href="https://github.com/eduolihez/kev-digest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-kev-digest-dark.svg"><img src="assets/card-es-kev-digest-light.svg" alt="KEV Digest" width="49%"></picture></a>
-  <a href="https://github.com/eduolihez/northgate-browser"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-northgate-browser-dark.svg"><img src="assets/card-es-northgate-browser-light.svg" alt="NorthGate Browser" width="49%"></picture></a>
-  <a href="https://github.com/eduolihez/eduolihez.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-eduolihez-com-dark.svg"><img src="assets/card-es-eduolihez-com-light.svg" alt="eduolihez.com" width="49%"></picture></a>
+  <a href="https://github.com/eduolihez/vision-one-crem-report-generator"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-vision-one-crem-dark.svg"><img src="assets/card-es-vision-one-crem-light.svg" alt="CREM Report Generator" width="49%"></picture></a>
+  <a href="https://github.com/eduolihez/eduolihez.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-blue-team-hub-dark.svg"><img src="assets/card-es-blue-team-hub-light.svg" alt="Blue Team Hub" width="49%"></picture></a>
 </p>
 
 <details>
@@ -40,10 +40,10 @@ Analista de seguridad centrado en detección de amenazas, respuesta a incidentes
 
 | Proyecto | Qué hace | Stack |
 |---|---|---|
-| **[Phishing Triage](https://github.com/eduolihez/phishing-triage)** | Triaje de phishing por desacuerdo entre clasificadores. Mide cuánto correo puede dejar de revisar un analista sin dejar escapar casos. | Python |
-| **[Vision One CREM Report Generator](https://github.com/eduolihez/vision-one-crem-report-generator)** | Generador no oficial de informes de riesgo y exposición para Trend Micro Vision One, enriquecido con NVD, KEV y EPSS. | Python · pandas |
-| **[Blue Team Hub](https://github.com/eduolihez/eduolihez.github.io)** | Herramientas de ciberseguridad y playbooks de respuesta a incidentes que corren en el navegador. | Astro |
-| **[Password Centinel](https://chromewebstore.google.com/detail/password-sentinel-mejorad/fiephcocbhccfidlfnklglonoplmggcl)** | Gestor de contraseñas 100 % local: AES-256-GCM, TOTP y chequeo HIBP por k-anonimato. | JavaScript · WebCrypto |
+| **[NorthGate Browser](https://github.com/eduolihez/northgate-browser)** | Fork de Mullvad/Firefox con detección de phishing en el propio dispositivo (ONNX), sin telemetría. | Rust · ONNX · JavaScript |
+| **[PhishLab](https://github.com/eduolihez/phishlab)** | Plantillas para simulaciones de phishing autorizadas, con exportación a GoPhish. | HTML · GoPhish |
+| **[eduolihez.com](https://github.com/eduolihez/eduolihez.com)** | Portfolio y blog trilingüe (ES/EN/CA): Astro estático en Cloudflare. | Astro · TypeScript · Cloudflare |
+| **[Password Sentinel](https://chromewebstore.google.com/detail/password-sentinel-mejorad/fiephcocbhccfidlfnklglonoplmggcl)** | Gestor de contraseñas 100 % local: AES-256-GCM, TOTP y chequeo HIBP por k-anonimato. | JavaScript · WebCrypto |
 | **[PromptMaster](https://eduolihez.com/projects/promptmaster/)** | Extensión de prompt engineering estructurado para ChatGPT, Claude y Gemini (código cerrado). | Extensión de navegador |
 
 Archivados: [BinCat](https://github.com/eduolihez/bincat) (SDK y panel Flask para tokens Fernet/JWT) y [Dewi App](https://github.com/eduolihez/hackathon-dewi) (prototipo ganador de la 8ª Hackathon TecnoCampus).
@@ -62,7 +62,7 @@ Archivados: [BinCat](https://github.com/eduolihez/bincat) (SDK y panel Flask par
 | <a href="https://www.credly.com/badges/9a8e25b3-ca1d-4010-ba2e-59378b3eb668"><img src="https://images.credly.com/size/110x110/images/7ca06297-1543-4ed2-b9fc-7f0af8635700/blob" width="64" alt="Fortinet NSE 3 Certified in Cybersecurity" /></a> | **[Fortinet NSE 3 Certified in Cybersecurity](https://www.credly.com/badges/9a8e25b3-ca1d-4010-ba2e-59378b3eb668)**. Network Security Expert, nivel 3. |
 | <a href="https://www.credly.com/badges/3010ded8-d149-438c-b041-0da42fc58d09"><img src="https://images.credly.com/size/110x110/images/4136ced8-75d5-4afb-8677-40b6236e2672/azure-ai-fundamentals-600x600.png" width="64" alt="Microsoft Certified: Azure AI Fundamentals" /></a> | **[Microsoft Certified: Azure AI Fundamentals](https://www.credly.com/badges/3010ded8-d149-438c-b041-0da42fc58d09)**. Cloud y machine learning aplicado a seguridad. |
 
-También tengo las certificaciones de Trend Micro Vision One (SecOps, AI Security, Threat Intelligence y Cloud Security), visibles en [LinkedIn](https://www.linkedin.com/in/eduolihez/details/certifications/). El listado completo y verificable está en [Credly](https://www.credly.com/users/eduolihez).
+También tengo las certificaciones de TrendAI Vision One (SecOps, AI Security, Threat Intelligence y Cloud Security), visibles en [LinkedIn](https://www.linkedin.com/in/eduolihez/details/certifications/). El listado completo y verificable está en [Credly](https://www.credly.com/users/eduolihez).
 
 </details>
 

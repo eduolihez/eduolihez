@@ -25,8 +25,8 @@ def save(name, svg):
 
 def banner(t, lang):
     c = THEMES[t]
-    sub = {"es": "SOC Analyst · Blue Team · Detección de amenazas con IA",
-           "en": "SOC Analyst · Blue Team · AI-driven threat detection"}[lang]
+    sub = {"es": "SOC Analyst · Cloud Security & IAM · AI Security",
+           "en": "SOC Analyst · Cloud Security & IAM · AI Security"}[lang]
     place = "Badalona · Barcelona"
     cx, cy = 1130, 150
     rings = "".join(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{c["border"]}" stroke-width="1.5"/>'
@@ -86,18 +86,18 @@ CARDS = {
  "llm-chatbot-pentest": ("LLM Chatbot Pentest", "Python · PyRIT",
    {"es": ("Red teaming autónomo de chatbots LLM (OWASP Top 10).", "Informe reproducible. Solo uso autorizado."),
     "en": ("Autonomous red teaming for LLM chatbots (OWASP Top 10).", "Reproducible report. Authorized use only.")}),
- "phishlab": ("PhishLab", "HTML · GoPhish",
-   {"es": ("Plantillas para simulaciones de phishing autorizadas.", "Exporta a GoPhish y no tiene dependencias."),
-    "en": ("Templates for authorized phishing simulations.", "Exports to GoPhish and has no dependencies.")}),
+ "phishing-triage": ("Phishing Triage", "Python · scikit-learn",
+   {"es": ("Qué correo de phishing revisar primero.", "Medido sobre 7.822 correos reales; código y datos abiertos."),
+    "en": ("Which phishing email to review first.", "Measured on 7,822 real emails; open code and data.")}),
+ "vision-one-crem": ("CREM Report Generator", "Python · pandas · Flask",
+   {"es": ("Informes de exposición desde Trend Vision One.", "Con NVD, KEV y EPSS, en HTML, Word y PDF."),
+    "en": ("Exposure reports from Trend Vision One.", "With NVD, KEV and EPSS, as HTML, Word and PDF.")}),
  "kev-digest": ("KEV Digest", "Python · GitHub Actions",
    {"es": ("Vigila el catálogo CISA KEV cada tres horas.", "Marca lo usado en ransomware y guarda el registro."),
     "en": ("Watches the CISA KEV catalog every three hours.", "Flags ransomware use and keeps a versioned record.")}),
- "northgate-browser": ("NorthGate Browser", "Rust · ONNX · JavaScript",
-   {"es": ("Fork de Mullvad/Firefox con detección de phishing", "en el propio dispositivo (ONNX), sin telemetría."),
-    "en": ("Mullvad/Firefox fork with on-device phishing", "detection (ONNX) and no telemetry.")}),
- "eduolihez-com": ("eduolihez.com", "Astro · TypeScript · PHP",
-   {"es": ("Portfolio y blog trilingüe (ES/EN/CA).", "Astro estático y API propia en PHP/MySQL."),
-    "en": ("Trilingual portfolio and blog (ES/EN/CA).", "Static Astro and a custom PHP/MySQL API.")}),
+ "blue-team-hub": ("Blue Team Hub", "Astro · TypeScript",
+   {"es": ("Siete herramientas SOC que corren en el navegador.", "Sin enviar datos a ningún servidor."),
+    "en": ("Seven SOC tools that run in the browser.", "No data leaves your machine.")}),
 }
 
 def card(t, slug, lang):
