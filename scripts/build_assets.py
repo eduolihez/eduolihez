@@ -5,6 +5,7 @@ Uso: python3 scripts/build_assets.py   (sin dependencias; escribe en assets/)
 Cada pieza sale en variante oscura y clara; el README las elige con <picture>.
 """
 import sys
+import textwrap
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -95,17 +96,17 @@ CARDS = {
 }
 
 def card(t, slug, lang):
-    """Tarjeta ancha (880x180) para ir de una en una: el texto sigue legible al reducirla en el móvil."""
     c = THEMES[t]; name, stack, desc = CARDS[slug]
-    for sentence in desc[lang]:
-        assert len(sentence) * 13.0 <= 824, (slug, lang, "frase demasiado larga", sentence)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 180" width="880" height="180" role="img" aria-label="{escape(name)}: {escape(" ".join(desc[lang]))}">
-<rect x=".75" y=".75" width="878.5" height="178.5" fill="{c["surface"]}" stroke="{c["border"]}" stroke-width="1.5"/>
-<rect x="28" y="26" width="28" height="4" fill="{c["accent"]}"/>
-<text x="28" y="64" font-family="{SANS}" font-size="32" font-weight="800" fill="{c["text"]}" letter-spacing="-.4">{escape(name)}</text>
-<text x="28" y="100" font-family="{SANS}" font-size="24" fill="{c["text"]}">{escape(desc[lang][0])}</text>
-<text x="28" y="130" font-family="{SANS}" font-size="24" fill="{c["muted"]}">{escape(desc[lang][1])}</text>
-<text x="28" y="160" font-family="{MONO}" font-size="21" fill="{c["accent"]}">{escape(stack)}</text>
+    # cada frase se ajusta por separado: la primera en tinta, la segunda en gris
+    lines = [(l, c["text"]) for l in textwrap.wrap(desc[lang][0], width=44)] +             [(l, c["muted"]) for l in textwrap.wrap(desc[lang][1], width=44)]
+    assert len(lines) <= 4, (slug, lang, lines)
+    txt = "".join(f'<text x="24" y="{80+i*21}" font-family="{SANS}" font-size="14.5" fill="{col}">{escape(l)}</text>'
+                  for i, (l, col) in enumerate(lines))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 190" width="400" height="190" role="img" aria-label="{escape(name)}: {escape(" ".join(desc[lang]))}">
+<rect x=".75" y=".75" width="398.5" height="188.5" fill="{c["surface"]}" stroke="{c["border"]}" stroke-width="1.5"/>
+<text x="24" y="46" font-family="{SANS}" font-size="21" font-weight="800" fill="{c["text"]}" letter-spacing="-.3">{escape(name)}</text>
+{txt}
+<text x="24" y="170" font-family="{MONO}" font-size="12.5" fill="{c["accent"]}">{escape(stack)}</text>
 </svg>
 '''
 

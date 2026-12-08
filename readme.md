@@ -30,12 +30,12 @@ Fuera del trabajo construyo herramientas de Blue Team y de seguridad de la IA, c
 ## Proyectos destacados
 
 <p align="center">
-  <a href="https://github.com/eduolihez/vigia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-vigia-dark.svg"><img src="assets/card-es-vigia-light.svg" alt="Vigía" width="100%"></picture></a>
-  <a href="https://github.com/eduolihez/llm-chatbot-pentest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-llm-chatbot-pentest-dark.svg"><img src="assets/card-es-llm-chatbot-pentest-light.svg" alt="LLM Chatbot Pentest" width="100%"></picture></a>
-  <a href="https://github.com/eduolihez/phishing-triage"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-phishing-triage-dark.svg"><img src="assets/card-es-phishing-triage-light.svg" alt="Phishing Triage" width="100%"></picture></a>
-  <a href="https://github.com/eduolihez/kev-digest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-kev-digest-dark.svg"><img src="assets/card-es-kev-digest-light.svg" alt="KEV Digest" width="100%"></picture></a>
-  <a href="https://github.com/eduolihez/vision-one-crem-report-generator"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-vision-one-crem-dark.svg"><img src="assets/card-es-vision-one-crem-light.svg" alt="CREM Report Generator" width="100%"></picture></a>
-  <a href="https://github.com/eduolihez/eduolihez.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-blue-team-hub-dark.svg"><img src="assets/card-es-blue-team-hub-light.svg" alt="Blue Team Hub" width="100%"></picture></a>
+  <a href="https://github.com/eduolihez/vigia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-vigia-dark.svg"><img src="assets/card-es-vigia-light.svg" alt="Vigía" width="49%"></picture></a>
+  <a href="https://github.com/eduolihez/llm-chatbot-pentest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-llm-chatbot-pentest-dark.svg"><img src="assets/card-es-llm-chatbot-pentest-light.svg" alt="LLM Chatbot Pentest" width="49%"></picture></a>
+  <a href="https://github.com/eduolihez/phishing-triage"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-phishing-triage-dark.svg"><img src="assets/card-es-phishing-triage-light.svg" alt="Phishing Triage" width="49%"></picture></a>
+  <a href="https://github.com/eduolihez/kev-digest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-kev-digest-dark.svg"><img src="assets/card-es-kev-digest-light.svg" alt="KEV Digest" width="49%"></picture></a>
+  <a href="https://github.com/eduolihez/vision-one-crem-report-generator"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-vision-one-crem-dark.svg"><img src="assets/card-es-vision-one-crem-light.svg" alt="CREM Report Generator" width="49%"></picture></a>
+  <a href="https://github.com/eduolihez/eduolihez.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-blue-team-hub-dark.svg"><img src="assets/card-es-blue-team-hub-light.svg" alt="Blue Team Hub" width="49%"></picture></a>
 </p>
 
 <details>
