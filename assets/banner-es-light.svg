@@ -1,16 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 300" width="1280" height="300" role="img" aria-label="Eduardo Olivares Hernández. SOC Analyst · Cloud Security &amp; IAM · AI Security">
 <defs>
-<pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#f0e1e5" stroke-width="1"/></pattern>
+<pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#f2f2f2" stroke-width="1"/></pattern>
 </defs>
-<rect width="1280" height="300" rx="14" fill="#fbf5f6"/>
-<rect width="1280" height="300" rx="14" fill="url(#g)"/>
-<rect x=".75" y=".75" width="1278.5" height="298.5" rx="13.5" fill="none" stroke="#e3c9d0" stroke-width="1.5"/>
-<circle cx="1130" cy="150" r="35" fill="none" stroke="#e3c9d0" stroke-width="1.5"/><circle cx="1130" cy="150" r="70" fill="none" stroke="#e3c9d0" stroke-width="1.5"/><circle cx="1130" cy="150" r="105" fill="none" stroke="#e3c9d0" stroke-width="1.5"/><circle cx="1130" cy="150" r="140" fill="none" stroke="#e3c9d0" stroke-width="1.5"/>
-<path d="M990 150H1270M1130 10V290" stroke="#e3c9d0" stroke-width="1.5"/>
-<circle cx="1070" cy="95" r="5" fill="#a62a47" opacity="0.9"/><circle cx="1185" cy="118" r="4.5" fill="#a62a47" opacity="0.7"/><circle cx="1165" cy="200" r="5.5" fill="#a62a47" opacity="0.85"/><circle cx="1050" cy="188" r="4" fill="#a62a47" opacity="0.6"/>
-<circle cx="1130" cy="150" r="5" fill="#a62a47"/>
-<rect x="72" y="86" width="44" height="4" rx="2" fill="#a62a47"/>
-<text x="72" y="156" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="66" font-weight="700" fill="#2a1217" letter-spacing="-1">Eduardo Olivares</text>
-<text x="72" y="204" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="24" fill="#a62a47">SOC Analyst · Cloud Security &amp; IAM · AI Security</text>
-<text x="72" y="248" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="20" fill="#6e5158">Badalona · Barcelona</text>
+<rect width="1280" height="300" fill="#ffffff"/>
+<rect width="1280" height="300" fill="url(#g)"/>
+<rect x=".75" y=".75" width="1278.5" height="298.5" fill="none" stroke="#d4d4d4" stroke-width="1.5"/>
+<path d="M814 150H1130" stroke="#a6a6a6" stroke-width="1.5"/><rect x="770" y="128" width="44" height="44" fill="#ffffff" stroke="#a6a6a6" stroke-width="1.5"/><text x="792" y="204" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" fill="#555555">Señal</text><rect x="890" y="128" width="44" height="44" fill="#1631e0" stroke="#1631e0" stroke-width="1.5"/><text x="912" y="204" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" fill="#0d0d0d">Triaje</text><rect x="1010" y="128" width="44" height="44" fill="#ffffff" stroke="#a6a6a6" stroke-width="1.5"/><text x="1032" y="204" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" fill="#555555">Análisis</text><rect x="1130" y="128" width="44" height="44" fill="#ffffff" stroke="#a6a6a6" stroke-width="1.5"/><text x="1152" y="204" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" fill="#555555">Respuesta</text><text x="770" y="252" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#555555">Fig. 1 · Del evento a la respuesta</text>
+<rect x="72" y="86" width="44" height="4" fill="#1631e0"/>
+<text x="72" y="156" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="62" font-weight="800" fill="#0d0d0d" letter-spacing="-1.5">Eduardo Olivares</text>
+<text x="72" y="204" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="21" fill="#1631e0">SOC Analyst · Cloud Security &amp; IAM · AI Security</text>
+<text x="72" y="248" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" fill="#555555">Badalona · Barcelona</text>
 </svg>

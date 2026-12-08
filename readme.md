@@ -15,7 +15,7 @@
 
 ## Sobre mí
 
-Analista SOC en Dagram. Hago el triaje diario de alertas en Trend Vision One, automatizo con Python los informes de amenazas y vulnerabilidades, y trabajo con Fortinet, Microsoft Entra ID y Active Directory. En mi tiempo libre construyo herramientas de Blue Team y de seguridad de la IA, todas en abierto. Tengo certificaciones de Fortinet, Microsoft y TrendAI.
+Analista SOC en Dagram. Hago el triaje diario de alertas en Trend Vision One, automatizo con Python los informes de amenazas y vulnerabilidades, y trabajo con Fortinet, Microsoft Entra ID y Active Directory. En mi tiempo libre construyo herramientas de Blue Team y de seguridad de la IA, casi todas en abierto. Tengo certificaciones de Fortinet, Microsoft y TrendAI.
 
 ## Stack
 

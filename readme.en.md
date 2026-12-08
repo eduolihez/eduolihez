@@ -15,7 +15,7 @@
 
 ## About me
 
-SOC analyst at Dagram. I run daily alert triage in Trend Vision One, automate threat and vulnerability reporting in Python, and work with Fortinet, Microsoft Entra ID and Active Directory. On my own time I build open-source Blue Team and AI security tools. I hold certifications from Fortinet, Microsoft and TrendAI.
+SOC analyst at Dagram. I run daily alert triage in Trend Vision One, automate threat and vulnerability reporting in Python, and work with Fortinet, Microsoft Entra ID and Active Directory. On my own time I build Blue Team and AI security tools, almost all of them open source. I hold certifications from Fortinet, Microsoft and TrendAI.
 
 ## Stack
 

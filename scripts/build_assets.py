@@ -12,42 +12,47 @@ OUT = Path(__file__).resolve().parent.parent / "assets"
 SANS = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
 
+# Paleta de eduolihez.com (DESIGN.md): papel, tinta, grises neutros y un solo acento azul.
 THEMES = {
-    "dark": dict(bg="#14090c", surface="#1c0f14", border="#3a1a24", accent="#c9456a",
-                 accent2="#7a1f33", text="#f2e6e9", muted="#b39aa2", grid="#26121a"),
-    "light": dict(bg="#fbf5f6", surface="#ffffff", border="#e3c9d0", accent="#a62a47",
-                  accent2="#d9a3b1", text="#2a1217", muted="#6e5158", grid="#f0e1e5"),
+    "dark": dict(bg="#121212", surface="#1c1c1c", border="#2c2c2c", line="#3a3a3a", accent="#8fa2ff",
+                 on_accent="#0d0d0d", text="#f2f2f2", muted="#a6a6a6", grid="#1a1a1a"),
+    "light": dict(bg="#ffffff", surface="#ffffff", border="#d4d4d4", line="#a6a6a6", accent="#1631e0",
+                  on_accent="#ffffff", text="#0d0d0d", muted="#555555", grid="#f2f2f2"),
 }
 
 def save(name, svg):
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / name).write_text(svg, encoding="utf-8", newline="\n")
 
+STEPS = {"es": ("Señal", "Triaje", "Análisis", "Respuesta"),
+         "en": ("Signal", "Triage", "Analysis", "Response")}
+FIG = {"es": "Fig. 1 · Del evento a la respuesta", "en": "Fig. 1 · From event to response"}
+
 def banner(t, lang):
     c = THEMES[t]
-    sub = {"es": "SOC Analyst · Cloud Security & IAM · AI Security",
-           "en": "SOC Analyst · Cloud Security & IAM · AI Security"}[lang]
+    sub = "SOC Analyst · Cloud Security & IAM · AI Security"
     place = "Badalona · Barcelona"
-    cx, cy = 1130, 150
-    rings = "".join(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{c["border"]}" stroke-width="1.5"/>'
-                    for r in (35, 70, 105, 140))
-    dots = "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c["accent"]}" opacity="{o}"/>'
-                   for x, y, r, o in ((1070, 95, 5, .9), (1185, 118, 4.5, .7), (1165, 200, 5.5, .85), (1050, 188, 4, .6)))
+    nodes = ""
+    xs = (770, 890, 1010, 1130)
+    nodes += f'<path d="M{xs[0]+44} 150H{xs[3]}" stroke="{c["line"]}" stroke-width="1.5"/>'
+    for i, (x, label) in enumerate(zip(xs, STEPS[lang])):
+        fill = c["accent"] if i == 1 else c["bg"]
+        stroke = c["accent"] if i == 1 else c["line"]
+        nodes += (f'<rect x="{x}" y="128" width="44" height="44" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>'
+                  f'<text x="{x+22}" y="204" text-anchor="middle" font-family="{MONO}" font-size="16" fill="{c["text"] if i == 1 else c["muted"]}">{escape(label)}</text>')
+    nodes += f'<text x="{xs[0]}" y="252" font-family="{MONO}" font-size="14" fill="{c["muted"]}">{escape(FIG[lang])}</text>'
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 300" width="1280" height="300" role="img" aria-label="Eduardo Olivares Hernández. {escape(sub)}">
 <defs>
 <pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="{c["grid"]}" stroke-width="1"/></pattern>
 </defs>
-<rect width="1280" height="300" rx="14" fill="{c["bg"]}"/>
-<rect width="1280" height="300" rx="14" fill="url(#g)"/>
-<rect x=".75" y=".75" width="1278.5" height="298.5" rx="13.5" fill="none" stroke="{c["border"]}" stroke-width="1.5"/>
-{rings}
-<path d="M{cx-140} {cy}H{cx+140}M{cx} {cy-140}V{cy+140}" stroke="{c["border"]}" stroke-width="1.5"/>
-{dots}
-<circle cx="{cx}" cy="{cy}" r="5" fill="{c["accent"]}"/>
-<rect x="72" y="86" width="44" height="4" rx="2" fill="{c["accent"]}"/>
-<text x="72" y="156" font-family="{SANS}" font-size="66" font-weight="700" fill="{c["text"]}" letter-spacing="-1">Eduardo Olivares</text>
-<text x="72" y="204" font-family="{MONO}" font-size="24" fill="{c["accent"]}">{escape(sub)}</text>
-<text x="72" y="248" font-family="{MONO}" font-size="20" fill="{c["muted"]}">{escape(place)}</text>
+<rect width="1280" height="300" fill="{c["bg"]}"/>
+<rect width="1280" height="300" fill="url(#g)"/>
+<rect x=".75" y=".75" width="1278.5" height="298.5" fill="none" stroke="{c["border"]}" stroke-width="1.5"/>
+{nodes}
+<rect x="72" y="86" width="44" height="4" fill="{c["accent"]}"/>
+<text x="72" y="156" font-family="{SANS}" font-size="62" font-weight="800" fill="{c["text"]}" letter-spacing="-1.5">Eduardo Olivares</text>
+<text x="72" y="204" font-family="{MONO}" font-size="21" fill="{c["accent"]}">{escape(sub)}</text>
+<text x="72" y="248" font-family="{MONO}" font-size="18" fill="{c["muted"]}">{escape(place)}</text>
 </svg>
 '''
 
@@ -55,7 +60,7 @@ def pill(t, label):
     c = THEMES[t]
     w = int(len(label) * 9.6 + 44)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 38" width="{w}" height="38" role="img" aria-label="{escape(label)}">
-<rect x=".75" y=".75" width="{w-1.5}" height="36.5" rx="18.25" fill="{c["surface"]}" stroke="{c["accent"]}" stroke-width="1.5"/>
+<rect x=".75" y=".75" width="{w-1.5}" height="36.5" rx="2" fill="{c["surface"]}" stroke="{c["accent"]}" stroke-width="1.5"/>
 <text x="{w/2}" y="24" text-anchor="middle" font-family="{SANS}" font-size="15" font-weight="600" fill="{c["text"]}">{escape(label)}</text>
 </svg>
 '''
@@ -73,7 +78,7 @@ def skills(t):
     body = ""
     for i, row in enumerate(rows):
         for x, s, w in row:
-            body += (f'<rect x="{x+1}" y="{i*54+1}" width="{w}" height="42" rx="9" fill="{c["surface"]}" stroke="{c["border"]}" stroke-width="1.5"/>'
+            body += (f'<rect x="{x+1}" y="{i*54+1}" width="{w}" height="42" rx="2" fill="{c["surface"]}" stroke="{c["border"]}" stroke-width="1.5"/>'
                      f'<text x="{x+w/2+3}" y="{i*54+28}" text-anchor="middle" font-family="{MONO}" font-size="18" fill="{c["text"]}">{escape(s)}</text>')
     h = len(rows) * 54 - 10
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {maxw+4} {h}" width="{maxw+4}" height="{h}" role="img" '
@@ -102,14 +107,16 @@ CARDS = {
 
 def card(t, slug, lang):
     c = THEMES[t]; name, stack, desc = CARDS[slug]
-    lines = textwrap.wrap(" ".join(desc[lang]), width=40)[:3]
-    txt = "".join(f'<text x="24" y="{86+i*22}" font-family="{SANS}" font-size="14.5" fill="{c["text"] if i == 0 else c["muted"]}">{escape(l)}</text>'
-                  for i, l in enumerate(lines))
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 176" width="400" height="176" role="img" aria-label="{escape(name)}: {escape(" ".join(desc[lang]))}">
-<rect x=".75" y=".75" width="398.5" height="174.5" rx="12" fill="{c["surface"]}" stroke="{c["border"]}" stroke-width="1.5"/>
-<text x="24" y="46" font-family="{SANS}" font-size="21" font-weight="700" fill="{c["text"]}">{escape(name)}</text>
+    # cada frase se ajusta por separado: la primera en tinta, la segunda en gris
+    lines = [(l, c["text"]) for l in textwrap.wrap(desc[lang][0], width=44)] +             [(l, c["muted"]) for l in textwrap.wrap(desc[lang][1], width=44)]
+    assert len(lines) <= 4, (slug, lang, lines)
+    txt = "".join(f'<text x="24" y="{80+i*21}" font-family="{SANS}" font-size="14.5" fill="{col}">{escape(l)}</text>'
+                  for i, (l, col) in enumerate(lines))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 190" width="400" height="190" role="img" aria-label="{escape(name)}: {escape(" ".join(desc[lang]))}">
+<rect x=".75" y=".75" width="398.5" height="188.5" fill="{c["surface"]}" stroke="{c["border"]}" stroke-width="1.5"/>
+<text x="24" y="46" font-family="{SANS}" font-size="21" font-weight="800" fill="{c["text"]}" letter-spacing="-.3">{escape(name)}</text>
 {txt}
-<text x="24" y="156" font-family="{MONO}" font-size="12.5" fill="{c["accent"]}">{escape(stack)}</text>
+<text x="24" y="170" font-family="{MONO}" font-size="12.5" fill="{c["accent"]}">{escape(stack)}</text>
 </svg>
 '''
 
