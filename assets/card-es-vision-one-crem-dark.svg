@@ -1,6 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 190" width="400" height="190" role="img" aria-label="CREM Report Generator: Informes de exposición desde Trend Vision One. Con NVD, KEV y EPSS, en HTML, Word y PDF.">
-<rect x=".75" y=".75" width="398.5" height="188.5" fill="#1c1c1c" stroke="#2c2c2c" stroke-width="1.5"/>
-<text x="24" y="46" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#f2f2f2" letter-spacing="-.3">CREM Report Generator</text>
-<text x="24" y="80" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" fill="#f2f2f2">Informes de exposición desde Trend Vision</text><text x="24" y="101" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" fill="#f2f2f2">One.</text><text x="24" y="122" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" fill="#a6a6a6">Con NVD, KEV y EPSS, en HTML, Word y PDF.</text>
-<text x="24" y="170" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#8fa2ff">Python · pandas · Flask</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 180" width="880" height="180" role="img" aria-label="CREM Report Generator: Informes de exposición desde Trend Vision One. Con NVD, KEV y EPSS, en HTML, Word y PDF.">
+<rect x=".75" y=".75" width="878.5" height="178.5" fill="#1c1c1c" stroke="#2c2c2c" stroke-width="1.5"/>
+<rect x="28" y="26" width="28" height="4" fill="#8fa2ff"/>
+<text x="28" y="64" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="32" font-weight="800" fill="#f2f2f2" letter-spacing="-.4">CREM Report Generator</text>
+<text x="28" y="100" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" fill="#f2f2f2">Informes de exposición desde Trend Vision One.</text>
+<text x="28" y="130" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" fill="#a6a6a6">Con NVD, KEV y EPSS, en HTML, Word y PDF.</text>
+<text x="28" y="160" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="21" fill="#8fa2ff">Python · pandas · Flask</text>
 </svg>

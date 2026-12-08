@@ -15,23 +15,27 @@
 
 ## Sobre mí
 
-Analista SOC en Dagram. Hago el triaje diario de alertas en Trend Vision One, automatizo con Python los informes de amenazas y vulnerabilidades, y trabajo con Fortinet, Microsoft Entra ID y Active Directory. En mi tiempo libre construyo herramientas de Blue Team y de seguridad de la IA, casi todas en abierto. Tengo certificaciones de Fortinet, Microsoft y TrendAI.
+Analista SOC en Dagram. Reviso alertas cada día en Trend Vision One y separo el ruido de los incidentes. Lo que se repite lo automatizo en Python, sobre todo los informes de amenazas y de vulnerabilidades. Mi entorno es Fortinet, Microsoft Entra ID y Active Directory.
+
+Fuera del trabajo construyo herramientas de Blue Team y de seguridad de la IA, casi todas en abierto. Las principales están más abajo.
 
 ## Stack
 
-<p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" alt="Trend Vision One, Defender XDR, Microsoft Sentinel, Entra ID, Fortinet, Active Directory, KQL, Sigma, Python, TypeScript, Astro, Docker, Ollama" width="92%"></picture>
-</p>
+| Área | Herramientas |
+|---|---|
+| **SOC** | `Trend Vision One` · `Defender XDR` · `Microsoft Sentinel` · `KQL` · `Sigma` |
+| **Identidad y red** | `Entra ID` · `Active Directory` · `Fortinet` |
+| **Código** | `Python` · `TypeScript` · `Astro` · `Docker` · `Ollama` |
 
 ## Proyectos destacados
 
 <p align="center">
-  <a href="https://github.com/eduolihez/vigia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-vigia-dark.svg"><img src="assets/card-es-vigia-light.svg" alt="Vigía" width="49%"></picture></a>
-  <a href="https://github.com/eduolihez/llm-chatbot-pentest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-llm-chatbot-pentest-dark.svg"><img src="assets/card-es-llm-chatbot-pentest-light.svg" alt="LLM Chatbot Pentest" width="49%"></picture></a>
-  <a href="https://github.com/eduolihez/phishing-triage"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-phishing-triage-dark.svg"><img src="assets/card-es-phishing-triage-light.svg" alt="Phishing Triage" width="49%"></picture></a>
-  <a href="https://github.com/eduolihez/kev-digest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-kev-digest-dark.svg"><img src="assets/card-es-kev-digest-light.svg" alt="KEV Digest" width="49%"></picture></a>
-  <a href="https://github.com/eduolihez/vision-one-crem-report-generator"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-vision-one-crem-dark.svg"><img src="assets/card-es-vision-one-crem-light.svg" alt="CREM Report Generator" width="49%"></picture></a>
-  <a href="https://github.com/eduolihez/eduolihez.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-blue-team-hub-dark.svg"><img src="assets/card-es-blue-team-hub-light.svg" alt="Blue Team Hub" width="49%"></picture></a>
+  <a href="https://github.com/eduolihez/vigia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-vigia-dark.svg"><img src="assets/card-es-vigia-light.svg" alt="Vigía" width="100%"></picture></a>
+  <a href="https://github.com/eduolihez/llm-chatbot-pentest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-llm-chatbot-pentest-dark.svg"><img src="assets/card-es-llm-chatbot-pentest-light.svg" alt="LLM Chatbot Pentest" width="100%"></picture></a>
+  <a href="https://github.com/eduolihez/phishing-triage"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-phishing-triage-dark.svg"><img src="assets/card-es-phishing-triage-light.svg" alt="Phishing Triage" width="100%"></picture></a>
+  <a href="https://github.com/eduolihez/kev-digest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-kev-digest-dark.svg"><img src="assets/card-es-kev-digest-light.svg" alt="KEV Digest" width="100%"></picture></a>
+  <a href="https://github.com/eduolihez/vision-one-crem-report-generator"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-vision-one-crem-dark.svg"><img src="assets/card-es-vision-one-crem-light.svg" alt="CREM Report Generator" width="100%"></picture></a>
+  <a href="https://github.com/eduolihez/eduolihez.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-blue-team-hub-dark.svg"><img src="assets/card-es-blue-team-hub-light.svg" alt="Blue Team Hub" width="100%"></picture></a>
 </p>
 
 <details>
@@ -58,9 +62,9 @@ Archivados: [BinCat](https://github.com/eduolihez/bincat) (SDK y panel Flask par
 
 | Insignia | Certificación |
 |:---:|---|
-| <a href="https://www.credly.com/badges/d211824c-9076-4d47-a3e4-df212f541969"><img src="https://images.credly.com/size/110x110/images/20082fc1-94af-4773-9df0-28856b566748/image.png" width="64" alt="Fortinet Certified Associate Cybersecurity" /></a> | **[Fortinet Certified Associate Cybersecurity](https://www.credly.com/badges/d211824c-9076-4d47-a3e4-df212f541969)**. Nivel asociado en ciberseguridad de red. |
-| <a href="https://www.credly.com/badges/9a8e25b3-ca1d-4010-ba2e-59378b3eb668"><img src="https://images.credly.com/size/110x110/images/7ca06297-1543-4ed2-b9fc-7f0af8635700/blob" width="64" alt="Fortinet NSE 3 Certified in Cybersecurity" /></a> | **[Fortinet NSE 3 Certified in Cybersecurity](https://www.credly.com/badges/9a8e25b3-ca1d-4010-ba2e-59378b3eb668)**. Network Security Expert, nivel 3. |
-| <a href="https://www.credly.com/badges/3010ded8-d149-438c-b041-0da42fc58d09"><img src="https://images.credly.com/size/110x110/images/4136ced8-75d5-4afb-8677-40b6236e2672/azure-ai-fundamentals-600x600.png" width="64" alt="Microsoft Certified: Azure AI Fundamentals" /></a> | **[Microsoft Certified: Azure AI Fundamentals](https://www.credly.com/badges/3010ded8-d149-438c-b041-0da42fc58d09)**. Cloud y machine learning aplicado a seguridad. |
+| <a href="https://www.credly.com/badges/d211824c-9076-4d47-a3e4-df212f541969"><img src="https://images.credly.com/size/110x110/images/20082fc1-94af-4773-9df0-28856b566748/image.png" width="64" alt="Fortinet Certified Associate Cybersecurity" /></a> | **[Fortinet Certified Associate Cybersecurity](https://www.credly.com/badges/d211824c-9076-4d47-a3e4-df212f541969)**, Fortinet. |
+| <a href="https://www.credly.com/badges/9a8e25b3-ca1d-4010-ba2e-59378b3eb668"><img src="https://images.credly.com/size/110x110/images/7ca06297-1543-4ed2-b9fc-7f0af8635700/blob" width="64" alt="Fortinet NSE 3 Certified in Cybersecurity" /></a> | **[Fortinet NSE 3 Certified in Cybersecurity](https://www.credly.com/badges/9a8e25b3-ca1d-4010-ba2e-59378b3eb668)**, Fortinet. |
+| <a href="https://www.credly.com/badges/3010ded8-d149-438c-b041-0da42fc58d09"><img src="https://images.credly.com/size/110x110/images/4136ced8-75d5-4afb-8677-40b6236e2672/azure-ai-fundamentals-600x600.png" width="64" alt="Microsoft Certified: Azure AI Fundamentals" /></a> | **[Microsoft Certified: Azure AI Fundamentals](https://www.credly.com/badges/3010ded8-d149-438c-b041-0da42fc58d09)**, Microsoft. |
 
 También tengo las certificaciones de TrendAI Vision One (SecOps, AI Security, Threat Intelligence y Cloud Security), visibles en [LinkedIn](https://www.linkedin.com/in/eduolihez/details/certifications/). El listado completo y verificable está en [Credly](https://www.credly.com/users/eduolihez).
 
