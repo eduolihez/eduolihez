@@ -1,5 +1,5 @@
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-en-dark.svg"><img src="assets/banner-en-light.svg" alt="Eduardo Olivares Hernández. SOC Analyst · Cloud Security & IAM · AI Security" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-en-dark.svg"><img src="assets/banner-en-light.svg" alt="Eduardo Olivares Hernández. SOC Analyst · Cloud Security & IAM · AI Governance" width="100%"></picture>
 </p>
 
 <p align="center">
@@ -15,9 +15,9 @@
 
 ## About me
 
-SOC analyst at Dagram. I review alerts every day in Trend Vision One and separate noise from incidents. Anything that repeats I automate in Python, mostly threat and vulnerability reports. My environment is Fortinet, Microsoft Entra ID and Active Directory.
+SOC analyst at Dagram, focused on cloud security. I review alerts every day in TrendAI Vision One and work with Microsoft 365 and Defender. Identity is my second thread, and I have worked on SentinelOne and Microsoft Defender deployment projects. Anything that repeats I automate in Python, mostly threat and vulnerability reports.
 
-Outside work I build Blue Team and AI security tools, almost all open source. The main ones are below.
+In AI I work on governance and automation, and outside work I build Blue Team and AI security tools, almost all open source. The main ones are below.
 
 ## Stack
 

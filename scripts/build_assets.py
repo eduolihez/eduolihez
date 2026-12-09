@@ -37,7 +37,7 @@ def wordmark(text, x, y, size, fill):
 
 def banner(t, lang):
     c = THEMES[t]
-    sub = "SOC Analyst · Cloud Security & IAM · AI Security"
+    sub = "SOC Analyst · Cloud Security & IAM · AI Governance"
     place = "Badalona · Barcelona"
     size = 100
     first, w1 = wordmark("Eduardo Olivares", 64, 190, size, c["text"])
