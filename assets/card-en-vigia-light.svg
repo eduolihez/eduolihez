@@ -1,21 +1,65 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 398" width="420" height="398" role="img" aria-label="Vigía: Attack surface OSINT agent with a local LLM. Every finding carries evidence; risk from CVSS, KEV and EPSS.">
 <style>
-.sweep{transform-origin:200px 105px;animation:spin 4s linear infinite}
-.blip{animation:blip 4s ease-out infinite}
-.pop{animation:pop 7s ease-out infinite both}
-.swap-a{animation:down 6s ease-in-out infinite}
-.swap-b{animation:up 6s ease-in-out infinite}
-.feed{animation:feed 6s ease-in-out infinite both}
-.bar{transform-box:fill-box;transform-origin:bottom;animation:grow 5s ease-out infinite both}
-.lit{animation:lit 7s ease-in-out infinite both}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes blip{0%,100%{opacity:.25}10%{opacity:1}}
-@keyframes pop{0%,100%{opacity:.4;transform:translateY(6px)}8%,90%{opacity:1;transform:none}}
-@keyframes down{0%,20%,100%{transform:none}35%,85%{transform:translateY(100px)}}
-@keyframes up{0%,20%,100%{transform:none}35%,85%{transform:translateY(-100px)}}
-@keyframes feed{0%,100%{opacity:.45;transform:translateX(-14px)}10%,88%{opacity:1;transform:none}}
-@keyframes grow{0%,100%{transform:scaleY(.45)}30%,90%{transform:scaleY(1)}}
-@keyframes lit{0%,100%{opacity:.22}12%,30%{opacity:1}}
+.spin{transform-origin:0 0;animation:turn 4s linear infinite}
+.orbit{transform-origin:0 0;animation:turn 11s linear infinite reverse}
+.bob{animation:bob 3s ease-in-out infinite}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 4s ease-out infinite}
+.blink{animation:blink 1.2s step-end infinite}
+.dot{animation:dot 1s ease-in-out infinite}
+.m1{animation:m1 9s ease infinite}
+.typing{animation:typing 9s linear infinite}
+.m2{transform-box:fill-box;transform-origin:left bottom;animation:m2 9s cubic-bezier(.3,1.5,.5,1) infinite}
+.m3{transform-box:fill-box;transform-origin:right bottom;animation:m3 9s cubic-bezier(.3,1.5,.5,1) infinite}
+.glass{animation:glass 10s ease-in-out infinite}
+.tag0{animation:tag0 10s linear infinite}
+.tag1{animation:tag1 10s linear infinite}
+.tag2{animation:tag2 10s linear infinite}
+.sort-a{animation:sorta 10s ease-in-out infinite}
+.sort-b{animation:sortb 10s ease-in-out infinite}
+.halo{animation:halo 10s ease-in-out infinite}
+.drop{animation:drop 6s cubic-bezier(.3,1.4,.5,1) infinite}
+.badge{transform-box:fill-box;transform-origin:center;animation:beat 1.2s ease-in-out infinite}
+.shake{animation:shake 3s ease-in-out infinite}
+.hand{transform-origin:0 0;animation:turn 3s linear infinite}
+.tick{stroke-dasharray:30;animation:tick 6s ease-out infinite}
+.bar{transform-box:fill-box;transform-origin:bottom;animation:bar 7s ease-out infinite}
+.trend{stroke-dasharray:420;animation:trend 7s ease-in-out infinite}
+.node{animation:show 7s linear infinite}
+.chip{transform-box:fill-box;transform-origin:center;animation:chip 7s ease infinite}
+.press{animation:press 7s ease infinite}
+.flash{animation:flash 7s ease infinite}
+.cursor{animation:cursor 7s ease-in-out infinite}
+.shine{animation:shine 7s ease-in-out infinite}
+.rise{animation:rise 6s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes ping{0%{transform:scale(.3);opacity:1}35%,100%{transform:scale(2.6);opacity:0}}
+@keyframes blink{50%{opacity:0}}
+@keyframes dot{0%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-4px);opacity:1}}
+@keyframes m1{0%{opacity:.25;transform:translateY(8px)}5%,94%{opacity:1;transform:none}100%{opacity:.25;transform:translateY(8px)}}
+@keyframes typing{0%,11%{opacity:0}13%,27%{opacity:1}29%,100%{opacity:0}}
+@keyframes m2{0%,28%{opacity:0;transform:scale(.6)}33%,94%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes m3{0%,48%{opacity:0;transform:scale(.6)}53%,94%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes glass{0%{transform:translateY(0);opacity:0}4%{opacity:1}28%{transform:translateY(104px);opacity:1}33%,100%{transform:translateY(104px);opacity:0}}
+@keyframes tag0{0%,7%{opacity:0}9%,96%{opacity:1}100%{opacity:0}}
+@keyframes tag1{0%,15%{opacity:0}17%,96%{opacity:1}100%{opacity:0}}
+@keyframes tag2{0%,23%{opacity:0}25%,96%{opacity:1}100%{opacity:0}}
+@keyframes sorta{0%,36%{transform:translate(0,0)}44%{transform:translate(-390px,0)}44.1%{transform:translate(-390px,104px)}52%,86%{transform:translate(0,104px)}92%{transform:translate(-390px,104px)}92.1%{transform:translate(-390px,0)}100%{transform:translate(0,0)}}
+@keyframes sortb{0%,36%{transform:translate(0,0)}44%{transform:translate(390px,0)}44.1%{transform:translate(390px,-104px)}52%,86%{transform:translate(0,-104px)}92%{transform:translate(390px,-104px)}92.1%{transform:translate(390px,0)}100%{transform:translate(0,0)}}
+@keyframes halo{0%,52%{opacity:0}58%,66%{opacity:1}62%,74%{opacity:.3}70%,82%{opacity:1}86%,100%{opacity:0}}
+@keyframes drop{0%{opacity:0;transform:translateY(-44px)}10%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@keyframes shake{0%,70%,100%{transform:translateX(0)}74%,82%{transform:translateX(-4px)}78%,86%{transform:translateX(4px)}}
+@keyframes tick{0%,20%{stroke-dashoffset:30}35%,100%{stroke-dashoffset:0}}
+@keyframes bar{0%{transform:scaleY(.35)}24%{transform:scaleY(1.08)}30%,90%{transform:scaleY(1)}100%{transform:scaleY(.35)}}
+@keyframes trend{0%,30%{stroke-dashoffset:420;opacity:1}55%,90%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes show{0%,54%{opacity:0}58%,90%{opacity:1}96%,100%{opacity:0}}
+@keyframes chip{0%{transform:scale(1)}6%{transform:scale(1.22)}14%,100%{transform:scale(1)}}
+@keyframes press{0%,3%{transform:translateY(0)}6%,11%{transform:translateY(8px)}15%,100%{transform:translateY(0)}}
+@keyframes flash{0%,3%{opacity:0}6%,14%{opacity:.55}30%,100%{opacity:0}}
+@keyframes cursor{0%,9%{transform:translate(0,0)}14%,23%{transform:translate(76px,0)}28%,37%{transform:translate(152px,0)}42%,51%{transform:translate(228px,0)}57%,66%{transform:translate(38px,78px)}71%,80%{transform:translate(114px,78px)}85%,94%{transform:translate(190px,78px)}100%{transform:translate(0,0)}}
+@keyframes shine{0%,60%{transform:translateX(0)}85%,100%{transform:translateX(640px)}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}20%{opacity:.6}100%{transform:translateY(-90px);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <defs>
@@ -30,7 +74,7 @@
 <clipPath id="r"><rect width="400" height="370" rx="16"/></clipPath>
 <g transform="translate(10 6)">
 <rect y="8" width="400" height="370" rx="16" fill="#081122" filter="url(#drop)"/>
-<g clip-path="url(#r)"><rect width="400" height="370" fill="url(#foot)"/><rect width="400" height="210" fill="url(#bg)"/><rect width="400" height="210" fill="url(#glow)"/><ellipse cx="204" cy="140" rx="128" ry="72" fill="#000" opacity=".35" filter="url(#blur)"/><ellipse cx="200" cy="124" rx="126" ry="70" fill="#0a1530"/><ellipse cx="200" cy="112" rx="126" ry="70" fill="#1c3266"/><g transform="translate(200 112) scale(1 .556)"><circle r="40" fill="none" stroke="#8fa2ff" stroke-opacity=".55" stroke-width="1.6"/><circle r="80" fill="none" stroke="#8fa2ff" stroke-opacity=".55" stroke-width="1.6"/><circle r="118" fill="none" stroke="#8fa2ff" stroke-opacity=".55" stroke-width="1.6"/><path class="sweep" d="M0 0L0 -122A122 122 0 0 1 106 -61Z" fill="#8fa2ff" opacity=".45"/></g><g class="blip" style="animation-delay:0.5s"><ellipse cx="266" cy="92" rx="9" ry="4" fill="#000" opacity=".45"/><path d="M266 92V62" stroke="#c9d3ff" stroke-width="2"/><circle cx="266" cy="58" r="9" fill="#8fa2ff"/><circle cx="263" cy="55" r="3" fill="#fff"/><text x="280" y="62" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#fff" >KEV</text></g><g class="blip" style="animation-delay:1.9s"><ellipse cx="130" cy="108" rx="9" ry="4" fill="#000" opacity=".45"/><path d="M130 108V78" stroke="#c9d3ff" stroke-width="2"/><circle cx="130" cy="74" r="9" fill="#8fa2ff"/><circle cx="127" cy="71" r="3" fill="#fff"/><text x="144" y="78" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#fff" >CVSS</text></g><g class="blip" style="animation-delay:2.8s"><ellipse cx="222" cy="148" rx="9" ry="4" fill="#000" opacity=".45"/><path d="M222 148V118" stroke="#c9d3ff" stroke-width="2"/><circle cx="222" cy="114" r="9" fill="#8fa2ff"/><circle cx="219" cy="111" r="3" fill="#fff"/><text x="236" y="118" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#fff" >EPSS</text></g>
+<g clip-path="url(#r)"><rect width="400" height="370" fill="url(#foot)"/><rect width="400" height="210" fill="url(#bg)"/><rect width="400" height="210" fill="url(#glow)"/><ellipse cx="204" cy="142" rx="128" ry="70" fill="#000" opacity=".35" filter="url(#blur)"/><ellipse cx="200" cy="128" rx="126" ry="68" fill="#0a1530"/><ellipse cx="200" cy="116" rx="126" ry="68" fill="#1c3266"/><g transform="translate(200 116) scale(1 .54)"><circle r="40" fill="none" stroke="#8fa2ff" stroke-opacity=".5" stroke-width="1.6"/><circle r="80" fill="none" stroke="#8fa2ff" stroke-opacity=".5" stroke-width="1.6"/><circle r="118" fill="none" stroke="#8fa2ff" stroke-opacity=".5" stroke-width="1.6"/><path d="M-118 0H118M0 -118V118" stroke="#8fa2ff" stroke-opacity=".25"/><g class="spin"><path d="M0 0L0 -122A122 122 0 0 1 106 -61Z" fill="#8fa2ff" opacity=".22"/><path d="M0 0L61 -106A122 122 0 0 1 106 -61Z" fill="#8fa2ff" opacity=".35"/><path d="M0 0L106 -61" stroke="#dfe5ff" stroke-width="2.5"/></g><g class="orbit"><circle cx="118" cy="0" r="5" fill="#ffd166"/><circle cx="-80" cy="0" r="3.5" fill="#7fe0c8"/></g></g><ellipse class="ping" style="animation-delay:-3.96s" cx="266" cy="98" rx="11" ry="6" fill="none" stroke="#fff" stroke-width="1.5"/><g class="bob" style="animation-delay:-3.96s"><path d="M266 98V68" stroke="#c9d3ff" stroke-width="2"/><circle cx="266" cy="64" r="9" fill="#8fa2ff"/><circle cx="263" cy="61" r="3" fill="#fff"/><text x="280" y="68" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#fff" >KEV</text></g><ellipse class="ping" style="animation-delay:-1.63s" cx="132" cy="114" rx="11" ry="6" fill="none" stroke="#fff" stroke-width="1.5"/><g class="bob" style="animation-delay:-1.63s"><path d="M132 114V84" stroke="#c9d3ff" stroke-width="2"/><circle cx="132" cy="80" r="9" fill="#8fa2ff"/><circle cx="129" cy="77" r="3" fill="#fff"/><text x="146" y="84" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#fff" >CVSS</text></g><ellipse class="ping" style="animation-delay:-2.89s" cx="224" cy="152" rx="11" ry="6" fill="none" stroke="#fff" stroke-width="1.5"/><g class="bob" style="animation-delay:-2.89s"><path d="M224 152V122" stroke="#c9d3ff" stroke-width="2"/><circle cx="224" cy="118" r="9" fill="#8fa2ff"/><circle cx="221" cy="115" r="3" fill="#fff"/><text x="238" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#fff" >EPSS</text></g><text x="20" y="28" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#c9d3ff" >scanning</text><circle class="dot" style="animation-delay:-1.0s" cx="92" cy="25" r="2.2" fill="#c9d3ff"/><circle class="dot" style="animation-delay:-0.85s" cx="100" cy="25" r="2.2" fill="#c9d3ff"/><circle class="dot" style="animation-delay:-0.7s" cx="108" cy="25" r="2.2" fill="#c9d3ff"/><circle class="rise" style="animation-delay:-0.0s" cx="18" cy="190" r="2" fill="#fff" opacity="0"/><circle class="rise" style="animation-delay:-1.3s" cx="384" cy="170" r="2.5" fill="#fff" opacity="0"/><circle class="rise" style="animation-delay:-2.6s" cx="30" cy="110" r="1.5" fill="#fff" opacity="0"/><circle class="rise" style="animation-delay:-3.9s" cx="370" cy="100" r="1.8" fill="#fff" opacity="0"/><circle class="rise" style="animation-delay:-5.2s" cx="200" cy="204" r="1.6" fill="#fff" opacity="0"/><g class="shine" style="animation-delay:0.0s"><path d="M-170 0H-120L-200 210H-250Z" fill="#fff" opacity=".12"/></g>
 <rect y="210" width="400" height="10" fill="#000" opacity=".22" filter="url(#blur)"/></g>
 <rect x=".75" y=".75" width="398.5" height="368.5" rx="16" fill="none" stroke="#d4d4d4" stroke-width="1.5"/>
 <path d="M16 1.5H384" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
