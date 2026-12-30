@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://www.linkedin.com/in/eduolihez/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-linkedin-dark.svg"><img src="assets/pill-linkedin-light.svg" alt="LinkedIn" height="38"></picture></a>
-  <a href="https://eduolihez.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-portfolio-dark.svg"><img src="assets/pill-portfolio-light.svg" alt="Portfolio" height="38"></picture></a>
+  <a href="https://eduolihez.com/desde/github"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-portfolio-dark.svg"><img src="assets/pill-portfolio-light.svg" alt="Portfolio" height="38"></picture></a>
   <a href="https://www.credly.com/users/eduolihez"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-credly-dark.svg"><img src="assets/pill-credly-light.svg" alt="Credly" height="38"></picture></a>
   <a href="mailto:eduardo@eduolihez.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-email-dark.svg"><img src="assets/pill-email-light.svg" alt="Email" height="38"></picture></a>
 </p>
@@ -72,4 +72,4 @@ También tengo las certificaciones de TrendAI Vision One (SecOps, AI Security, T
 
 ## Contacto
 
-Escríbeme a [eduardo@eduolihez.com](mailto:eduardo@eduolihez.com) o busca mi trayectoria en [LinkedIn](https://www.linkedin.com/in/eduolihez/). Los write-ups y el blog están en [eduolihez.com](https://eduolihez.com).
+Escríbeme a [eduardo@eduolihez.com](mailto:eduardo@eduolihez.com) o busca mi trayectoria en [LinkedIn](https://www.linkedin.com/in/eduolihez/). Los write-ups y el blog están en [eduolihez.com](https://eduolihez.com/desde/github).
