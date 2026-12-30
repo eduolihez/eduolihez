@@ -1,6 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 190" width="400" height="190" role="img" aria-label="Phishing Triage: Which phishing email to review first. Measured on 7,822 real emails; open code and data.">
-<rect x=".75" y=".75" width="398.5" height="188.5" fill="#ffffff" stroke="#d4d4d4" stroke-width="1.5"/>
-<text x="24" y="46" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#0d0d0d" letter-spacing="-.3">Phishing Triage</text>
-<text x="24" y="80" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" fill="#0d0d0d">Which phishing email to review first.</text><text x="24" y="101" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" fill="#555555">Measured on 7,822 real emails; open code and</text><text x="24" y="122" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" fill="#555555">data.</text>
-<text x="24" y="170" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#1631e0">Python · scikit-learn</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 398" width="420" height="398" role="img" aria-label="Phishing Triage: Which phishing email to review first. Measured on 7,822 real emails; open code and data.">
+<style>
+.spin{transform-origin:0 0;animation:turn 4s linear infinite}
+.link{stroke-dasharray:180;animation:link 7s ease infinite}
+.packet{animation:packet 3s ease-in infinite}
+.pop{transform-box:fill-box;transform-origin:center;animation:popn 7s cubic-bezier(.3,1.6,.5,1) infinite}
+.alarm{animation:alarm 7s ease infinite}
+.found{animation:found 7s cubic-bezier(.3,1.3,.5,1) infinite}
+@keyframes link{0%{stroke-dashoffset:180}14%,92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes packet{0%{transform:translate(0,0);opacity:0}15%,80%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@keyframes popn{0%{transform:scale(.4);opacity:.3}10%,92%{transform:scale(1);opacity:1}100%{transform:scale(.4);opacity:.3}}
+@keyframes alarm{0%,42%{opacity:0}48%,94%{opacity:1}100%{opacity:0}}
+@keyframes found{0%,48%{opacity:0;transform:translateX(30px)}57%,94%{opacity:1;transform:none}100%{opacity:0;transform:translateX(30px)}}
+.orbit{transform-origin:0 0;animation:turn 11s linear infinite reverse}
+.bob{animation:bob 3s ease-in-out infinite}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 4s ease-out infinite}
+.blink{animation:blink 1.2s step-end infinite}
+.dot{animation:dot 1s ease-in-out infinite}
+.m1{animation:m1 9s ease infinite}
+.typing{animation:typing 9s linear infinite}
+.m2{transform-box:fill-box;transform-origin:left bottom;animation:m2 9s cubic-bezier(.3,1.5,.5,1) infinite}
+.m3{transform-box:fill-box;transform-origin:right bottom;animation:m3 9s cubic-bezier(.3,1.5,.5,1) infinite}
+.glass{animation:glass 10s ease-in-out infinite}
+.tag0{animation:tag0 10s linear infinite}
+.tag1{animation:tag1 10s linear infinite}
+.tag2{animation:tag2 10s linear infinite}
+.sort-a{animation:sorta 10s ease-in-out infinite}
+.sort-b{animation:sortb 10s ease-in-out infinite}
+.halo{animation:halo 10s ease-in-out infinite}
+.drop{animation:drop 6s cubic-bezier(.3,1.4,.5,1) infinite}
+.badge{transform-box:fill-box;transform-origin:center;animation:beat 1.2s ease-in-out infinite}
+.shake{animation:shake 3s ease-in-out infinite}
+.hand{transform-origin:0 0;animation:turn 3s linear infinite}
+.tick{stroke-dasharray:30;animation:tick 6s ease-out infinite}
+.bar{transform-box:fill-box;transform-origin:bottom;animation:bar 7s ease-out infinite}
+.trend{stroke-dasharray:420;animation:trend 7s ease-in-out infinite}
+.node{animation:show 7s linear infinite}
+.chip{transform-box:fill-box;transform-origin:center;animation:chip 7s ease infinite}
+.press{animation:press 7s ease infinite}
+.flash{animation:flash 7s ease infinite}
+.cursor{animation:cursor 7s ease-in-out infinite}
+.shine{animation:shine 7s ease-in-out infinite}
+.rise{animation:rise 6s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes ping{0%{transform:scale(.3);opacity:1}35%,100%{transform:scale(2.6);opacity:0}}
+@keyframes blink{50%{opacity:0}}
+@keyframes dot{0%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-4px);opacity:1}}
+@keyframes m1{0%{opacity:.25;transform:translateY(8px)}5%,94%{opacity:1;transform:none}100%{opacity:.25;transform:translateY(8px)}}
+@keyframes typing{0%,11%{opacity:0}13%,27%{opacity:1}29%,100%{opacity:0}}
+@keyframes m2{0%,28%{opacity:0;transform:scale(.6)}33%,94%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes m3{0%,48%{opacity:0;transform:scale(.6)}53%,94%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes glass{0%{transform:translateY(0);opacity:0}4%{opacity:1}28%{transform:translateY(104px);opacity:1}33%,100%{transform:translateY(104px);opacity:0}}
+@keyframes tag0{0%,7%{opacity:0}9%,96%{opacity:1}100%{opacity:0}}
+@keyframes tag1{0%,15%{opacity:0}17%,96%{opacity:1}100%{opacity:0}}
+@keyframes tag2{0%,23%{opacity:0}25%,96%{opacity:1}100%{opacity:0}}
+@keyframes sorta{0%,36%{transform:translate(0,0)}44%{transform:translate(-390px,0)}44.1%{transform:translate(-390px,104px)}52%,86%{transform:translate(0,104px)}92%{transform:translate(-390px,104px)}92.1%{transform:translate(-390px,0)}100%{transform:translate(0,0)}}
+@keyframes sortb{0%,36%{transform:translate(0,0)}44%{transform:translate(390px,0)}44.1%{transform:translate(390px,-104px)}52%,86%{transform:translate(0,-104px)}92%{transform:translate(390px,-104px)}92.1%{transform:translate(390px,0)}100%{transform:translate(0,0)}}
+@keyframes halo{0%,52%{opacity:0}58%,66%{opacity:1}62%,74%{opacity:.3}70%,82%{opacity:1}86%,100%{opacity:0}}
+@keyframes drop{0%{opacity:0;transform:translateY(-44px)}10%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@keyframes shake{0%,70%,100%{transform:translateX(0)}74%,82%{transform:translateX(-4px)}78%,86%{transform:translateX(4px)}}
+@keyframes tick{0%,20%{stroke-dashoffset:30}35%,100%{stroke-dashoffset:0}}
+@keyframes bar{0%{transform:scaleY(.35)}24%{transform:scaleY(1.08)}30%,90%{transform:scaleY(1)}100%{transform:scaleY(.35)}}
+@keyframes trend{0%,30%{stroke-dashoffset:420;opacity:1}55%,90%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes show{0%,54%{opacity:0}58%,90%{opacity:1}96%,100%{opacity:0}}
+@keyframes chip{0%{transform:scale(1)}6%{transform:scale(1.22)}14%,100%{transform:scale(1)}}
+@keyframes press{0%,3%{transform:translateY(0)}6%,11%{transform:translateY(8px)}15%,100%{transform:translateY(0)}}
+@keyframes flash{0%,3%{opacity:0}6%,14%{opacity:.55}30%,100%{opacity:0}}
+@keyframes cursor{0%,9%{transform:translate(0,0)}14%,23%{transform:translate(76px,0)}28%,37%{transform:translate(152px,0)}42%,51%{transform:translate(228px,0)}57%,66%{transform:translate(38px,78px)}71%,80%{transform:translate(114px,78px)}85%,94%{transform:translate(190px,78px)}100%{transform:translate(0,0)}}
+@keyframes shine{0%,60%{transform:translateX(0)}85%,100%{transform:translateX(640px)}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}20%{opacity:.6}100%{transform:translateY(-90px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<filter id="blur" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+<filter id="drop" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#000" flood-opacity=".38"/></filter>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+<linearGradient id="shadeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1631e0" stop-opacity=".25"/></linearGradient>
+<radialGradient id="glow" cx=".28" cy=".05" r="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4be58"/><stop offset="1" stop-color="#a97d2b"/></linearGradient>
+<linearGradient id="foot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ececec"/></linearGradient>
+<clipPath id="r"><rect width="400" height="370" rx="16"/></clipPath>
+<g transform="translate(10 6)">
+<rect y="8" width="400" height="370" rx="16" fill="#856222" filter="url(#drop)"/>
+<g clip-path="url(#r)"><rect width="400" height="370" fill="url(#foot)"/><rect width="400" height="210" fill="url(#bg)"/><rect width="400" height="210" fill="url(#glow)"/><rect x="40" y="94" width="328" height="40" rx="9" fill="#000" opacity=".28" filter="url(#blur)"/><rect x="36" y="89" width="328" height="40" rx="9" fill="#9e9e9e"/><rect x="36" y="83" width="328" height="40" rx="9" fill="#ffffff"/><rect x="36" y="83" width="328" height="40" rx="9" fill="url(#gloss)"/><circle cx="60" cy="103" r="8" fill="#b26a00"/><circle cx="57" cy="100" r="2.6" fill="#fff" opacity=".7"/><text x="80" y="108" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#1b1b1b" >Invoice attached</text><g class="tag1"><text x="348" y="108" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#b26a00"  text-anchor="end" font-weight="700">review</text></g><g class="sort-a"><rect x="40" y="42" width="328" height="40" rx="9" fill="#000" opacity=".28" filter="url(#blur)"/><rect x="36" y="37" width="328" height="40" rx="9" fill="#9e9e9e"/><rect x="36" y="31" width="328" height="40" rx="9" fill="#ffffff"/><rect x="36" y="31" width="328" height="40" rx="9" fill="url(#gloss)"/><circle cx="60" cy="51" r="8" fill="#8a8a8a"/><circle cx="57" cy="48" r="2.6" fill="#fff" opacity=".7"/><text x="80" y="56" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#1b1b1b" >Weekly newsletter</text><g class="tag0"><text x="348" y="56" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#8a8a8a"  text-anchor="end" font-weight="700">later</text></g></g><g class="sort-b"><rect class="halo" opacity="0" x="31" y="130" width="338" height="50" rx="13" fill="none" stroke="#c0262d" stroke-width="3"/><rect x="40" y="146" width="328" height="40" rx="9" fill="#000" opacity=".28" filter="url(#blur)"/><rect x="36" y="141" width="328" height="40" rx="9" fill="#9e9e9e"/><rect x="36" y="135" width="328" height="40" rx="9" fill="#ffffff"/><rect x="36" y="135" width="328" height="40" rx="9" fill="url(#gloss)"/><circle cx="60" cy="155" r="8" fill="#c0262d"/><circle cx="57" cy="152" r="2.6" fill="#fff" opacity=".7"/><text x="80" y="160" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#1b1b1b" >Reset your password</text><g class="tag2"><text x="348" y="160" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#c0262d"  text-anchor="end" font-weight="700">first</text></g></g><g class="glass" opacity="0"><circle cx="262" cy="51" r="17" fill="#fff" fill-opacity=".25" stroke="#3a2a08" stroke-width="4"/><path d="M274 63L290 79" stroke="#3a2a08" stroke-width="6" stroke-linecap="round"/></g><text x="36" y="201" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#3a2a08" >ranking by risk</text><circle class="dot" style="animation-delay:-1.0s" cx="156" cy="198" r="2.2" fill="#3a2a08"/><circle class="dot" style="animation-delay:-0.85s" cx="164" cy="198" r="2.2" fill="#3a2a08"/><circle class="dot" style="animation-delay:-0.7s" cx="172" cy="198" r="2.2" fill="#3a2a08"/><circle class="rise" style="animation-delay:-0.8s" cx="18" cy="190" r="2" fill="#fff" opacity="0"/><circle class="rise" style="animation-delay:-2.1s" cx="384" cy="170" r="2.5" fill="#fff" opacity="0"/><circle class="rise" style="animation-delay:-3.4s" cx="30" cy="110" r="1.5" fill="#fff" opacity="0"/><circle class="rise" style="animation-delay:-4.7s" cx="370" cy="100" r="1.8" fill="#fff" opacity="0"/><circle class="rise" style="animation-delay:-6.0s" cx="200" cy="204" r="1.6" fill="#fff" opacity="0"/><g class="shine" style="animation-delay:-2.2s"><path d="M-170 0H-120L-200 210H-250Z" fill="#fff" opacity=".12"/></g>
+<rect y="210" width="400" height="10" fill="#000" opacity=".22" filter="url(#blur)"/></g>
+<rect x=".75" y=".75" width="398.5" height="368.5" rx="16" fill="none" stroke="#d4d4d4" stroke-width="1.5"/>
+<path d="M16 1.5H384" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
+<text x="20" y="242" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" fill="#0d0d0d" font-weight="800">Phishing Triage</text>
+<text x="20" y="268" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" fill="#0d0d0d" >Which phishing email to review first.</text><text x="20" y="288" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" fill="#555555" >Measured on 7,822 real emails; open code and</text><text x="20" y="308" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" fill="#555555" >data.</text>
+<text x="20" y="351" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#1631e0" >Python · scikit-learn</text>
+</g>
 </svg>
