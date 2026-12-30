@@ -1,5 +1,5 @@
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-es-dark.svg"><img src="assets/banner-es-light.svg" alt="Eduardo Olivares Hernández. SOC Analyst · Cloud Security & IAM · AI Governance" width="100%"></picture>
+  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/banner-es-dark-m.svg"><source media="(max-width: 600px)" srcset="assets/banner-es-light-m.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/banner-es-dark.svg"><img src="assets/banner-es-light.svg" alt="Eduardo Olivares Hernández. SOC Analyst · Cloud Security & IAM · AI Governance" width="100%"></picture>
 </p>
 
 <p align="center">
@@ -7,6 +7,12 @@
   <a href="https://eduolihez.com/desde/github"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-portfolio-dark.svg"><img src="assets/pill-portfolio-light.svg" alt="Portfolio" height="38"></picture></a>
   <a href="https://www.credly.com/users/eduolihez"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-credly-dark.svg"><img src="assets/pill-credly-light.svg" alt="Credly" height="38"></picture></a>
   <a href="mailto:eduardo@eduolihez.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-email-dark.svg"><img src="assets/pill-email-light.svg" alt="Email" height="38"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://www.credly.com/badges/d211824c-9076-4d47-a3e4-df212f541969"><img src="https://images.credly.com/size/110x110/images/20082fc1-94af-4773-9df0-28856b566748/image.png" width="72" alt="Fortinet Certified Associate Cybersecurity" title="Fortinet Certified Associate Cybersecurity"></a>
+  <a href="https://www.credly.com/badges/9a8e25b3-ca1d-4010-ba2e-59378b3eb668"><img src="https://images.credly.com/size/110x110/images/7ca06297-1543-4ed2-b9fc-7f0af8635700/blob" width="72" alt="Fortinet NSE 3 Certified in Cybersecurity" title="Fortinet NSE 3 Certified in Cybersecurity"></a>
+  <a href="https://www.credly.com/badges/3010ded8-d149-438c-b041-0da42fc58d09"><img src="https://images.credly.com/size/110x110/images/4136ced8-75d5-4afb-8677-40b6236e2672/azure-ai-fundamentals-600x600.png" width="72" alt="Microsoft Certified: Azure AI Fundamentals" title="Microsoft Certified: Azure AI Fundamentals"></a>
 </p>
 
 <p align="center">
@@ -30,12 +36,12 @@ En IA trabajo la gobernanza y la automatización, y fuera del trabajo construyo 
 ## Proyectos destacados
 
 <p align="center">
-  <a href="https://github.com/eduolihez/vigia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-vigia-dark.svg"><img src="assets/card-es-vigia-light.svg" alt="Vigía" width="49%"></picture></a>
-  <a href="https://github.com/eduolihez/llm-chatbot-pentest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-llm-chatbot-pentest-dark.svg"><img src="assets/card-es-llm-chatbot-pentest-light.svg" alt="LLM Chatbot Pentest" width="49%"></picture></a>
-  <a href="https://github.com/eduolihez/phishing-triage"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-phishing-triage-dark.svg"><img src="assets/card-es-phishing-triage-light.svg" alt="Phishing Triage" width="49%"></picture></a>
-  <a href="https://github.com/eduolihez/kev-digest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-kev-digest-dark.svg"><img src="assets/card-es-kev-digest-light.svg" alt="KEV Digest" width="49%"></picture></a>
-  <a href="https://github.com/eduolihez/vision-one-crem-report-generator"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-vision-one-crem-dark.svg"><img src="assets/card-es-vision-one-crem-light.svg" alt="CREM Report Generator" width="49%"></picture></a>
-  <a href="https://github.com/eduolihez/eduolihez.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-blue-team-hub-dark.svg"><img src="assets/card-es-blue-team-hub-light.svg" alt="Blue Team Hub" width="49%"></picture></a>
+  <a href="https://github.com/eduolihez/vigia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-vigia-dark.svg"><img src="assets/card-es-vigia-light.svg" alt="Vigía" width="400"></picture></a>
+  <a href="https://github.com/eduolihez/llm-chatbot-pentest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-llm-chatbot-pentest-dark.svg"><img src="assets/card-es-llm-chatbot-pentest-light.svg" alt="LLM Chatbot Pentest" width="400"></picture></a>
+  <a href="https://github.com/eduolihez/phishing-triage"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-phishing-triage-dark.svg"><img src="assets/card-es-phishing-triage-light.svg" alt="Phishing Triage" width="400"></picture></a>
+  <a href="https://github.com/eduolihez/kev-digest"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-kev-digest-dark.svg"><img src="assets/card-es-kev-digest-light.svg" alt="KEV Digest" width="400"></picture></a>
+  <a href="https://github.com/eduolihez/vision-one-crem-report-generator"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-vision-one-crem-dark.svg"><img src="assets/card-es-vision-one-crem-light.svg" alt="CREM Report Generator" width="400"></picture></a>
+  <a href="https://github.com/eduolihez/eduolihez.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-es-blue-team-hub-dark.svg"><img src="assets/card-es-blue-team-hub-light.svg" alt="Blue Team Hub" width="400"></picture></a>
 </p>
 
 <details>

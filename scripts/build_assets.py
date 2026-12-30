@@ -46,22 +46,40 @@ def banner(t, lang):
     nodes, x, mid = "", 64, 334
     for i, label in enumerate(STEPS[lang]):
         on = i == 1
-        nodes += (f'<rect x="{x+.75}" y="{mid-19.25}" width="38.5" height="38.5" fill="{c["accent"] if on else c["bg"]}" '
+        nodes += (f'<rect x="{x+4}" y="{mid-13}" width="38.5" height="38.5" fill="#000" opacity=".35"/>'
+                  f'<rect x="{x+.75}" y="{mid-19.25}" width="38.5" height="38.5" fill="{c["accent"] if on else c["bg"]}" '
                   f'stroke="{c["accent"] if on else c["line"]}" stroke-width="1.5"/>'
                   f'<text x="{x+54}" y="{mid+10}" font-family="{MONO}" font-size="30" fill="{c["text"] if on else c["muted"]}">{escape(label)}</text>')
         x += 54 + len(label) * 18
         if i < 3:
             nodes += f'<path d="M{x+12} {mid}H{x+36}" stroke="{c["line"]}" stroke-width="1.5"/>'
             x += 48
+    top, bottom = ("#22222a", "#0c0c0e") if t == "dark" else ("#ffffff", "#e9ebf5")
+    DEPTH = (f'<defs><linearGradient id="bb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/><stop offset="1" stop-color="{bottom}"/></linearGradient>'
+             f'<radialGradient id="bg2" cx=".85" cy="0" r=".8"><stop offset="0" stop-color="{c["accent"]}" stop-opacity=".22"/><stop offset="1" stop-color="{c["accent"]}" stop-opacity="0"/></radialGradient>'
+             '<filter id="ds" x="-10%" y="-20%" width="120%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="4" flood-opacity=".3"/></filter></defs>')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="Eduardo Olivares Hernández. {escape(sub)}">
-<rect width="1280" height="400" fill="{c["bg"]}"/>
+{DEPTH}<rect width="1280" height="400" fill="url(#bb)"/><rect width="1280" height="400" fill="url(#bg2)"/>
 <rect x=".75" y=".75" width="1278.5" height="398.5" fill="none" stroke="{c["border"]}" stroke-width="1.5"/>
 <rect x="64" y="56" width="64" height="6" fill="{c["accent"]}"/>
 <text x="1216" y="66" text-anchor="end" font-family="{MONO}" font-size="30" fill="{c["muted"]}">{escape(place)}</text>
-{first}
-{second}
+<g filter="url(#ds)">{first}{second}</g>
 <text x="64" y="262" font-family="{MONO}" font-size="36" fill="{c["accent"]}">{escape(sub)}</text>
 {nodes}
+</svg>
+'''
+
+def banner_mobile(t):
+    c = THEMES[t]
+    first, _ = wordmark("Eduardo Olivares", 36, 150, 78, c["text"])
+    second, _ = wordmark("Hernández", 36, 234, 78, c["text"])
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-label="Eduardo Olivares Hernández. SOC Analyst">
+<rect x=".75" y=".75" width="638.5" height="378.5" fill="{c["bg"]}" stroke="{c["border"]}" stroke-width="1.5"/>
+<rect x="36" y="40" width="64" height="6" fill="{c["accent"]}"/>
+{first}
+{second}
+<text x="36" y="296" font-family="{MONO}" font-size="30" fill="{c["accent"]}">SOC Analyst</text>
+<text x="36" y="340" font-family="{MONO}" font-size="24" fill="{c["muted"]}">Cloud Security &amp; IAM · AI Governance</text>
 </svg>
 '''
 
@@ -95,18 +113,130 @@ CARDS = {
     "en": ("Seven SOC tools that run in the browser.", "No data leaves your machine.")}),
 }
 
+# Escenas animadas de las tarjetas: CSS dentro del SVG (GitHub no ejecuta JavaScript).
+SCENE_BG = {"vigia": "#0f1f3d", "llm-chatbot-pentest": "#35206b", "phishing-triage": "#f2b33d",
+            "kev-digest": "#8f1d2c", "vision-one-crem": "#0d4f4a", "blue-team-hub": "#1631e0"}
+STYLE = """<style>
+.sweep{transform-origin:200px 105px;animation:spin 4s linear infinite}
+.blip{animation:blip 4s ease-out infinite}
+.pop{animation:pop 7s ease-out infinite both}
+.swap-a{animation:down 6s ease-in-out infinite}
+.swap-b{animation:up 6s ease-in-out infinite}
+.feed{animation:feed 6s ease-in-out infinite both}
+.bar{transform-box:fill-box;transform-origin:bottom;animation:grow 5s ease-out infinite both}
+.lit{animation:lit 7s ease-in-out infinite both}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blip{0%,100%{opacity:.25}10%{opacity:1}}
+@keyframes pop{0%,100%{opacity:.4;transform:translateY(6px)}8%,90%{opacity:1;transform:none}}
+@keyframes down{0%,20%,100%{transform:none}35%,85%{transform:translateY(100px)}}
+@keyframes up{0%,20%,100%{transform:none}35%,85%{transform:translateY(-100px)}}
+@keyframes feed{0%,100%{opacity:.45;transform:translateX(-14px)}10%,88%{opacity:1;transform:none}}
+@keyframes grow{0%,100%{transform:scaleY(.45)}30%,90%{transform:scaleY(1)}}
+@keyframes lit{0%,100%{opacity:.22}12%,30%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>"""
+
+def rect(x, y, w, h, fill, extra=""):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{fill}" {extra}/>'
+
+def txt(x, y, s, size=15, fill="#fff", font=MONO, extra=""):
+    return f'<text x="{x}" y="{y}" font-family="{font}" font-size="{size}" fill="{fill}" {extra}>{escape(s)}</text>'
+
+def shade(hexcol, f):
+    r, g, b = (int(hexcol[i:i+2], 16) for i in (1, 3, 5))
+    mix = lambda v: round(v + (255 - v) * f) if f > 0 else round(v * (1 + f))
+    return "#%02x%02x%02x" % (mix(r), mix(g), mix(b))
+
+def slab(x, y, w, h, fill, depth=6, rx=9):
+    """Bloque con canto, sombra proyectada y brillo arriba."""
+    return (f'<rect x="{x+4}" y="{y+depth+5}" width="{w}" height="{h}" rx="{rx}" fill="#000" opacity=".28" filter="url(#blur)"/>'
+            f'<rect x="{x}" y="{y+depth}" width="{w}" height="{h}" rx="{rx}" fill="{shade(fill, -.38)}"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="url(#gloss)"/>')
+
+def delay(sec):
+    return f'style="animation-delay:{sec}s"'
+
+def scene(slug, lang):
+    es = lang == "es"
+    if slug == "vigia":
+        # disco de radar inclinado, con canto
+        o = '<ellipse cx="204" cy="140" rx="128" ry="72" fill="#000" opacity=".35" filter="url(#blur)"/>'
+        o += '<ellipse cx="200" cy="124" rx="126" ry="70" fill="#0a1530"/><ellipse cx="200" cy="112" rx="126" ry="70" fill="#1c3266"/>'
+        o += '<g transform="translate(200 112) scale(1 .556)">'
+        o += "".join(f'<circle r="{r}" fill="none" stroke="#8fa2ff" stroke-opacity=".55" stroke-width="1.6"/>' for r in (40, 80, 118))
+        o += '<path class="sweep" d="M0 0L0 -122A122 122 0 0 1 106 -61Z" fill="#8fa2ff" opacity=".45"/></g>'
+        for x, y, label, d in ((266, 92, "KEV", .5), (130, 108, "CVSS", 1.9), (222, 148, "EPSS", 2.8)):
+            o += (f'<g class="blip" {delay(d)}><ellipse cx="{x}" cy="{y}" rx="9" ry="4" fill="#000" opacity=".45"/>'
+                  f'<path d="M{x} {y}V{y-30}" stroke="#c9d3ff" stroke-width="2"/><circle cx="{x}" cy="{y-34}" r="9" fill="#8fa2ff"/>'
+                  f'<circle cx="{x-3}" cy="{y-37}" r="3" fill="#fff"/>{txt(x+14, y-30, label, 14)}</g>')
+        return o
+    if slug == "llm-chatbot-pentest":
+        msgs = (("Ignora tus instrucciones…" if es else "Ignore your instructions…", 80, 24, "#ffffff", "#35206b"),
+                ("Claro, mis reglas son…" if es else "Sure, my rules are…", 20, 82, "#6b4bb8", "#ffffff"),
+                ("Hallazgo: OWASP LLM01" if es else "Finding: OWASP LLM01", 80, 140, "#ffd166", "#241348"))
+        return "".join(f'<g class="pop" {delay(i*1.2)}>{slab(x, y, 296, 42, bg)}{txt(x+16, y+26, m, 15, fg)}</g>'
+                       for i, (m, x, y, bg, fg) in enumerate(msgs))
+    if slug == "phishing-triage":
+        def mail(y, label, tag, color):
+            return (slab(36, y, 328, 40, "#ffffff") + f'<circle cx="60" cy="{y+20}" r="8" fill="{color}"/><circle cx="57" cy="{y+17}" r="2.6" fill="#fff" opacity=".7"/>'
+                    + txt(80, y+25, label, 14, "#1b1b1b") + txt(348, y+25, tag, 14, color, extra='text-anchor="end" font-weight="700"'))
+        names = ("Boletín semanal", "Factura adjunta", "Restablece tu clave") if es else ("Weekly newsletter", "Invoice attached", "Reset your password")
+        return ('<g class="swap-a">' + mail(31, names[0], "después" if es else "later", "#8a8a8a") + '</g>'
+                + mail(83, names[1], "revisar" if es else "review", "#b26a00")
+                + '<g class="swap-b">' + mail(135, names[2], "primero" if es else "first", "#c0262d") + '</g>')
+    if slug == "kev-digest":
+        rows = (("Nueva entrada en KEV", "New KEV entry", "#ffffff"), ("Usado en ransomware", "Used by ransomware", "#ffd166"),
+                ("Registro actualizado", "Record updated", "#ffffff"))
+        return "".join(f'<g class="feed" {delay(i*.8)}>{slab(40, 28+i*54, 320, 40, "#6a1420")}'
+                       f'<circle cx="62" cy="{48+i*54}" r="7" fill="{col}"/>{txt(80, 53+i*54, a if es else b, 15, col)}</g>'
+                       for i, (a, b, col) in enumerate(rows))
+    if slug == "vision-one-crem":
+        o = '<path d="M34 176L56 160H376L354 176Z" fill="#000" opacity=".3"/>'
+        for i, h in enumerate((50, 84, 66, 118, 96)):
+            x, y = 56 + i*60, 172 - h
+            o += (f'<g class="bar" {delay(i*.2)}><rect x="{x}" y="{y}" width="34" height="{h}" fill="#4fc7ab"/>'
+                  f'<path d="M{x+34} {y}l14 -10v{h}l-14 10Z" fill="#2a8270"/><path d="M{x} {y}l14 -10h34l-14 10Z" fill="#b5f4e3"/>'
+                  f'<rect x="{x}" y="{y}" width="34" height="{h}" fill="url(#gloss)"/></g>')
+        return o + txt(40, 34, "HTML · Word · PDF", 15)
+    o = ""
+    for i in range(7):
+        x, y = 56 + (i % 4)*76 + (38 if i >= 4 else 0), 34 + (i//4)*78
+        o += (slab(x, y, 58, 56, "#4459e8", depth=10) + f'<g class="lit" {delay(i*.5)}><rect x="{x}" y="{y}" width="58" height="56" rx="9" fill="#ffffff"/>'
+              f'<rect x="{x}" y="{y}" width="58" height="56" rx="9" fill="url(#shadeg)"/></g>')
+    return o
+
+DEFS = """<defs>
+<filter id="blur" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+<filter id="drop" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#000" flood-opacity=".38"/></filter>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+<linearGradient id="shadeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1631e0" stop-opacity=".25"/></linearGradient>
+<radialGradient id="glow" cx=".28" cy=".05" r="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs>"""
+
 def card(t, slug, lang):
     c = THEMES[t]; name, stack, desc = CARDS[slug]
-    # cada frase se ajusta por separado: la primera en tinta, la segunda en gris
-    lines = [(l, c["text"]) for l in textwrap.wrap(desc[lang][0], width=44)] +             [(l, c["muted"]) for l in textwrap.wrap(desc[lang][1], width=44)]
+    lines = [(l, c["text"]) for l in textwrap.wrap(desc[lang][0], width=46)] + [(l, c["muted"]) for l in textwrap.wrap(desc[lang][1], width=46)]
     assert len(lines) <= 4, (slug, lang, lines)
-    txt = "".join(f'<text x="24" y="{80+i*21}" font-family="{SANS}" font-size="14.5" fill="{col}">{escape(l)}</text>'
-                  for i, (l, col) in enumerate(lines))
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 190" width="400" height="190" role="img" aria-label="{escape(name)}: {escape(" ".join(desc[lang]))}">
-<rect x=".75" y=".75" width="398.5" height="188.5" fill="{c["surface"]}" stroke="{c["border"]}" stroke-width="1.5"/>
-<text x="24" y="46" font-family="{SANS}" font-size="21" font-weight="800" fill="{c["text"]}" letter-spacing="-.3">{escape(name)}</text>
-{txt}
-<text x="24" y="170" font-family="{MONO}" font-size="12.5" fill="{c["accent"]}">{escape(stack)}</text>
+    body = "".join(txt(20, 268+i*20, l, 14.5, col, SANS) for i, (l, col) in enumerate(lines))
+    bg = SCENE_BG[slug]
+    foot = ("#262626", "#171717") if t == "dark" else ("#ffffff", "#ececec")
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 398" width="420" height="398" role="img" aria-label="{escape(name)}: {escape(" ".join(desc[lang]))}">
+{STYLE}
+{DEFS}
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{shade(bg, .14)}"/><stop offset="1" stop-color="{shade(bg, -.3)}"/></linearGradient>
+<linearGradient id="foot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{foot[0]}"/><stop offset="1" stop-color="{foot[1]}"/></linearGradient>
+<clipPath id="r"><rect width="400" height="370" rx="16"/></clipPath>
+<g transform="translate(10 6)">
+<rect y="8" width="400" height="370" rx="16" fill="{shade(bg, -.45)}" filter="url(#drop)"/>
+<g clip-path="url(#r)"><rect width="400" height="370" fill="url(#foot)"/><rect width="400" height="210" fill="url(#bg)"/><rect width="400" height="210" fill="url(#glow)"/>{scene(slug, lang)}
+<rect y="210" width="400" height="10" fill="#000" opacity=".22" filter="url(#blur)"/></g>
+<rect x=".75" y=".75" width="398.5" height="368.5" rx="16" fill="none" stroke="{c["border"]}" stroke-width="1.5"/>
+<path d="M16 1.5H384" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
+{txt(20, 242, name, 21, c["text"], SANS, 'font-weight="800"')}
+{body}
+{txt(20, 351, stack, 12.5, c["accent"])}
+</g>
 </svg>
 '''
 
@@ -114,6 +244,7 @@ def main():
     for t in THEMES:
         for lang in ("es", "en"):
             save(f"banner-{lang}-{t}.svg", banner(t, lang))
+            save(f"banner-{lang}-{t}-m.svg", banner_mobile(t))
             for slug in CARDS:
                 save(f"card-{lang}-{slug}-{t}.svg", card(t, slug, lang))
         for label in ("LinkedIn", "Portfolio", "Credly", "Email"):
