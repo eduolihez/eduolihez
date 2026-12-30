@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 156" width="400" height="156" role="img" aria-label="Fortinet: NSE 3 Certified in Cybersecurity">
+<style>.f{animation:f 4s ease-in-out infinite}.g{animation:g 7s ease-in-out infinite}
+@keyframes f{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes g{0%,65%{transform:translateX(0)}90%,100%{transform:translateX(620px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs><linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eceefa"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".15"/></linearGradient>
+<clipPath id="c"><rect x="6" y="4" width="388" height="138" rx="16"/></clipPath></defs>
+<rect x="6" y="11" width="388" height="138" rx="16" fill="#b9bfdc"/>
+<rect x="6" y="4" width="388" height="138" rx="16" fill="url(#p)" stroke="#d4d4d4" stroke-width="1.5"/>
+<g transform="translate(66 60)"><g class="f" style="animation-delay:-1s"><path d="M-18 24L-26 58L-10 50L0 60L2 28Z" fill="#144289"/><path d="M18 24L26 58L10 50L0 60L-2 28Z" fill="#1851a7"/><path d="M0 -40L35 -20V20L0 40L-35 20V-20Z" transform="translate(4 6)" fill="#0e3062"/><path d="M0 -40L35 -20V20L0 40L-35 20V-20Z" fill="#1c5fc4"/><path d="M0 -40L35 -20V20L0 40L-35 20V-20Z" fill="url(#gloss)"/><path d="M0 -40L35 -20V20L0 40L-35 20V-20Z" transform="scale(.78)" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><text y="6" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#fff">NSE 3</text></g></g><text x="130" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" fill="#1631e0">Fortinet</text><text x="130" y="62" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0d0d0d">NSE 3 Certified in</text><text x="130" y="82" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0d0d0d">Cybersecurity</text><text x="130" y="124" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#555555">Verificar en Credly →</text>
+<g clip-path="url(#c)"><g class="g"><path d="M-90 0H-55L-110 156H-145Z" fill="#1631e0" opacity=".12"/></g></g>
+</svg>

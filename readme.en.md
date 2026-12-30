@@ -3,16 +3,10 @@
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/eduolihez/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-linkedin-dark.svg"><img src="assets/pill-linkedin-light.svg" alt="LinkedIn" height="38"></picture></a>
-  <a href="https://eduolihez.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-portfolio-dark.svg"><img src="assets/pill-portfolio-light.svg" alt="Portfolio" height="38"></picture></a>
-  <a href="https://www.credly.com/users/eduolihez"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-credly-dark.svg"><img src="assets/pill-credly-light.svg" alt="Credly" height="38"></picture></a>
-  <a href="mailto:eduardo@eduolihez.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-email-dark.svg"><img src="assets/pill-email-light.svg" alt="Email" height="38"></picture></a>
-</p>
-
-<p align="center">
-  <a href="https://www.credly.com/badges/d211824c-9076-4d47-a3e4-df212f541969"><img src="https://images.credly.com/size/110x110/images/20082fc1-94af-4773-9df0-28856b566748/image.png" width="72" alt="Fortinet Certified Associate Cybersecurity" title="Fortinet Certified Associate Cybersecurity"></a>
-  <a href="https://www.credly.com/badges/9a8e25b3-ca1d-4010-ba2e-59378b3eb668"><img src="https://images.credly.com/size/110x110/images/7ca06297-1543-4ed2-b9fc-7f0af8635700/blob" width="72" alt="Fortinet NSE 3 Certified in Cybersecurity" title="Fortinet NSE 3 Certified in Cybersecurity"></a>
-  <a href="https://www.credly.com/badges/3010ded8-d149-438c-b041-0da42fc58d09"><img src="https://images.credly.com/size/110x110/images/4136ced8-75d5-4afb-8677-40b6236e2672/azure-ai-fundamentals-600x600.png" width="72" alt="Microsoft Certified: Azure AI Fundamentals" title="Microsoft Certified: Azure AI Fundamentals"></a>
+  <a href="https://www.linkedin.com/in/eduolihez/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-linkedin-dark.svg"><img src="assets/pill-linkedin-light.svg" alt="LinkedIn" height="50"></picture></a>
+  <a href="https://eduolihez.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-portfolio-dark.svg"><img src="assets/pill-portfolio-light.svg" alt="Portfolio" height="50"></picture></a>
+  <a href="https://www.credly.com/users/eduolihez"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-credly-dark.svg"><img src="assets/pill-credly-light.svg" alt="Credly" height="50"></picture></a>
+  <a href="mailto:eduardo@eduolihez.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-email-dark.svg"><img src="assets/pill-email-light.svg" alt="Email" height="50"></picture></a>
 </p>
 
 <p align="center">
@@ -44,37 +38,28 @@ In AI I work on governance and automation, and outside work I build Blue Team an
   <a href="https://github.com/eduolihez/eduolihez.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-en-blue-team-hub-dark.svg"><img src="assets/card-en-blue-team-hub-light.svg" alt="Blue Team Hub" width="400"></picture></a>
 </p>
 
-<details>
-<summary><b>More projects</b></summary>
-<br>
+## More projects
 
-| Project | What it does | Stack |
-|---|---|---|
-| **[NorthGate Browser](https://github.com/eduolihez/northgate-browser)** | Mullvad/Firefox fork with on-device phishing detection (ONNX) and no telemetry. | Rust · ONNX · JavaScript |
-| **[PhishLab](https://github.com/eduolihez/phishlab)** | Templates for authorized phishing simulations, with GoPhish export. | HTML · GoPhish |
-| **[eduolihez.com](https://github.com/eduolihez/eduolihez.com)** | Trilingual portfolio and blog (ES/EN/CA): static Astro on Cloudflare. | Astro · TypeScript · Cloudflare |
-| **[Password Sentinel](https://chromewebstore.google.com/detail/password-sentinel-mejorad/fiephcocbhccfidlfnklglonoplmggcl)** | 100% local password manager: AES-256-GCM, TOTP and HIBP checks via k-anonymity. | JavaScript · WebCrypto |
-| **[PromptMaster](https://eduolihez.com/projects/promptmaster/)** | Structured prompt-engineering extension for ChatGPT, Claude and Gemini (closed source). | Browser extension |
-
-Archived: [BinCat](https://github.com/eduolihez/bincat) (Flask SDK and dashboard for Fernet/JWT tokens) and [Dewi App](https://github.com/eduolihez/hackathon-dewi) (winning prototype of the 8th TecnoCampus Hackathon).
-
-</details>
+<p align="center">
+  <a href="https://github.com/eduolihez/northgate-browser"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/mini-en-northgate-dark.svg"><img src="assets/mini-en-northgate-light.svg" alt="NorthGate Browser" width="400"></picture></a>
+  <a href="https://github.com/eduolihez/phishlab"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/mini-en-phishlab-dark.svg"><img src="assets/mini-en-phishlab-light.svg" alt="PhishLab" width="400"></picture></a>
+  <a href="https://github.com/eduolihez/eduolihez.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/mini-en-web-dark.svg"><img src="assets/mini-en-web-light.svg" alt="eduolihez.com" width="400"></picture></a>
+  <a href="https://chromewebstore.google.com/detail/password-sentinel-mejorad/fiephcocbhccfidlfnklglonoplmggcl"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/mini-en-password-sentinel-dark.svg"><img src="assets/mini-en-password-sentinel-light.svg" alt="Password Sentinel" width="400"></picture></a>
+  <a href="https://eduolihez.com/projects/promptmaster/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/mini-en-promptmaster-dark.svg"><img src="assets/mini-en-promptmaster-light.svg" alt="PromptMaster" width="400"></picture></a>
+  <a href="https://github.com/eduolihez/bincat"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/mini-en-bincat-dark.svg"><img src="assets/mini-en-bincat-light.svg" alt="BinCat" width="400"></picture></a>
+  <a href="https://github.com/eduolihez/hackathon-dewi"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/mini-en-dewi-dark.svg"><img src="assets/mini-en-dewi-light.svg" alt="Dewi App" width="400"></picture></a>
+</p>
 
 ## Certifications
 
-<details>
-<summary><b>View verified badges</b></summary>
-<br>
+<p align="center">
+  <a href="https://www.credly.com/badges/d211824c-9076-4d47-a3e4-df212f541969"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cert-en-fca-dark.svg"><img src="assets/cert-en-fca-light.svg" alt="Fortinet Certified Associate Cybersecurity" width="400"></picture></a>
+  <a href="https://www.credly.com/badges/9a8e25b3-ca1d-4010-ba2e-59378b3eb668"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cert-en-nse3-dark.svg"><img src="assets/cert-en-nse3-light.svg" alt="Fortinet NSE 3 Certified in Cybersecurity" width="400"></picture></a>
+  <a href="https://www.credly.com/badges/3010ded8-d149-438c-b041-0da42fc58d09"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cert-en-azure-ai-dark.svg"><img src="assets/cert-en-azure-ai-light.svg" alt="Microsoft Certified: Azure AI Fundamentals" width="400"></picture></a>
+  <a href="https://www.linkedin.com/in/eduolihez/details/certifications/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cert-en-trendai-dark.svg"><img src="assets/cert-en-trendai-light.svg" alt="TrendAI Vision One: SecOps, AI Security, Threat Intelligence, Cloud Security" width="400"></picture></a>
+</p>
 
-| Badge | Certification |
-|:---:|---|
-| <a href="https://www.credly.com/badges/d211824c-9076-4d47-a3e4-df212f541969"><img src="https://images.credly.com/size/110x110/images/20082fc1-94af-4773-9df0-28856b566748/image.png" width="64" alt="Fortinet Certified Associate Cybersecurity" /></a> | **[Fortinet Certified Associate Cybersecurity](https://www.credly.com/badges/d211824c-9076-4d47-a3e4-df212f541969)**, Fortinet. |
-| <a href="https://www.credly.com/badges/9a8e25b3-ca1d-4010-ba2e-59378b3eb668"><img src="https://images.credly.com/size/110x110/images/7ca06297-1543-4ed2-b9fc-7f0af8635700/blob" width="64" alt="Fortinet NSE 3 Certified in Cybersecurity" /></a> | **[Fortinet NSE 3 Certified in Cybersecurity](https://www.credly.com/badges/9a8e25b3-ca1d-4010-ba2e-59378b3eb668)**, Fortinet. |
-| <a href="https://www.credly.com/badges/3010ded8-d149-438c-b041-0da42fc58d09"><img src="https://images.credly.com/size/110x110/images/4136ced8-75d5-4afb-8677-40b6236e2672/azure-ai-fundamentals-600x600.png" width="64" alt="Microsoft Certified: Azure AI Fundamentals" /></a> | **[Microsoft Certified: Azure AI Fundamentals](https://www.credly.com/badges/3010ded8-d149-438c-b041-0da42fc58d09)**, Microsoft. |
-
-I also hold the TrendAI Vision One certifications (SecOps, AI Security, Threat Intelligence and Cloud Security), listed on [LinkedIn](https://www.linkedin.com/in/eduolihez/details/certifications/). The full verifiable list is on [Credly](https://www.credly.com/users/eduolihez).
-
-</details>
+<p align="center">The full verifiable list is on <a href="https://www.credly.com/users/eduolihez">Credly</a>.</p>
 
 ## Contact
 

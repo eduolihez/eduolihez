@@ -38,76 +38,116 @@ def wordmark(text, x, y, size, fill):
 
 BANNER_STYLE = """<style>
 .step{animation:step 6s ease infinite}
-.ring{transform-box:fill-box;transform-origin:center;animation:ring 6s ease-out infinite}
-.caret{animation:caret 1.1s step-end infinite}
+.float{animation:float 5s ease-in-out infinite}
+.halo{transform-origin:0 0;animation:turn 12s linear infinite}
 .sheen{animation:sheen 8s ease-in-out infinite}
+.blink{animation:blink 1.1s step-end infinite}
+.scan{animation:scan 4s ease-in-out infinite}
 @keyframes step{0%,22%{opacity:1}30%,94%{opacity:0}100%{opacity:1}}
-@keyframes ring{0%{transform:scale(1);opacity:1}20%,100%{transform:scale(1.9);opacity:0}}
-@keyframes caret{50%{opacity:0}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes turn{to{transform:rotate(360deg)}}
 @keyframes sheen{0%,55%{transform:translateX(0)}90%,100%{transform:translateX(1800px)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(118px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>"""
+
+SHIELD = "M0 -120L100 -82V6C100 66 58 106 0 130C-58 106 -100 66 -100 6V-82Z"
+
+def banner_defs(c, t):
+    top, bottom = ("#23233a", "#0b0b10") if t == "dark" else ("#ffffff", "#e4e8fb")
+    return (f'<defs><linearGradient id="bb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{top}"/><stop offset="1" stop-color="{bottom}"/></linearGradient>'
+            f'<radialGradient id="aura"><stop offset="0" stop-color="{c["accent"]}" stop-opacity=".45"/><stop offset="1" stop-color="{c["accent"]}" stop-opacity="0"/></radialGradient>'
+            '<linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fa2ff"/><stop offset="1" stop-color="#1631e0"/></linearGradient>'
+            f'<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="{c["accent"]}" stroke-opacity=".09"/></pattern>'
+            '<clipPath id="sc"><path d="' + SHIELD + '"/></clipPath>'
+            '<filter id="ds" x="-20%" y="-30%" width="140%" height="180%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-opacity=".35"/></filter></defs>')
+
+def shield(c, x, y, k):
+    """Escudo extruido que flota, con anillo de partículas y línea de escaneo."""
+    o = f'<g transform="translate({x} {y}) scale({k})"><circle r="190" fill="url(#aura)"/><ellipse cy="165" rx="96" ry="16" fill="#000" opacity=".3"/>'
+    o += (f'<g transform="scale(1 .34) translate(0 150)"><circle r="165" fill="none" stroke="{c["accent"]}" stroke-opacity=".5" stroke-width="3" stroke-dasharray="4 14"/>'
+          f'<g class="halo"><circle cx="165" r="11" fill="#ffd166"/><circle cx="-165" r="8" fill="#7fe0c8"/></g></g>')
+    o += '<g class="float">' + "".join(f'<path d="{SHIELD}" transform="translate({i*1.6} {i*1.6})" fill="#0e1d86"/>' for i in range(9, 0, -1))
+    o += f'<path d="{SHIELD}" fill="url(#sh)"/><path d="{SHIELD}" transform="scale(.82)" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>'
+    o += '<g clip-path="url(#sc)"><g class="scan"><rect x="-110" y="-70" width="220" height="5" fill="#fff" opacity=".55"/></g></g>'
+    o += '<path d="M-42 4L-12 34L48 -30" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></g></g>'
+    return o
+
+def chip3d(c, t, x, y, w, label, i):
+    face, edge = ("#1d1d28", "#050507") if t == "dark" else ("#ffffff", "#aab2d8")
+    d = f'style="animation-delay:{i*1.5-6}s"'
+    return (f'<rect x="{x}" y="{y+7}" width="{w}" height="50" rx="11" fill="{edge}"/><rect x="{x}" y="{y}" width="{w}" height="50" rx="11" fill="{face}" stroke="{c["line"]}"/>'
+            f'<text x="{x+w/2}" y="{y+33}" text-anchor="middle" font-family="{MONO}" font-size="24" fill="{c["muted"]}">{escape(label)}</text>'
+            f'<g class="step" opacity="{1 if i == 1 else 0}" {d}><rect x="{x}" y="{y}" width="{w}" height="50" rx="11" fill="{c["accent"]}"/>'
+            f'<text x="{x+w/2}" y="{y+33}" text-anchor="middle" font-family="{MONO}" font-size="24" font-weight="700" fill="{c["on_accent"]}">{escape(label)}</text></g>')
 
 def banner(t, lang):
     c = THEMES[t]
     sub = "SOC Analyst · Cloud Security & IAM · AI Governance"
-    place = "Badalona · Barcelona"
-    size = 100
-    first, w1 = wordmark("Eduardo Olivares", 64, 190, size, c["text"])
-    second, _ = wordmark("Hernández", 64 + w1 + size * 0.26, 190, size, c["text"])
-    # recorrido de la alerta: texto grande (30 px) para que se lea también en el móvil
-    nodes, x, mid = "", 64, 334
+    first, _ = wordmark("Eduardo Olivares", 60, 164, 108, c["text"])
+    second, _ = wordmark("Hernández", 60, 272, 108, c["text"])
+    chips, x = "", 60
     for i, label in enumerate(STEPS[lang]):
-        on = False
-        nodes += (f'<rect x="{x+4}" y="{mid-13}" width="38.5" height="38.5" fill="#000" opacity=".35"/>'
-                  f'<rect x="{x+.75}" y="{mid-19.25}" width="38.5" height="38.5" fill="{c["accent"] if on else c["bg"]}" '
-                  f'stroke="{c["accent"] if on else c["line"]}" stroke-width="1.5"/>'
-                  f'<text x="{x+54}" y="{mid+10}" font-family="{MONO}" font-size="30" fill="{c["text"] if on else c["muted"]}">{escape(label)}</text>'
-                  f'<g class="step" opacity="{1 if i == 1 else 0}" style="animation-delay:{i*1.5-6}s"><rect x="{x+.75}" y="{mid-19.25}" width="38.5" height="38.5" fill="{c["accent"]}"/>'
-                  f'<rect class="ring" x="{x+.75}" y="{mid-19.25}" width="38.5" height="38.5" fill="none" stroke="{c["accent"]}" stroke-width="2" style="animation-delay:{i*1.5-6}s"/>'
-                  f'<text x="{x+54}" y="{mid+10}" font-family="{MONO}" font-size="30" fill="{c["text"]}">{escape(label)}</text></g>')
-        x += 54 + len(label) * 18
+        w = len(label) * 15 + 40
+        chips += chip3d(c, t, x, 364, w, label, i)
         if i < 3:
-            nodes += f'<path d="M{x+12} {mid}H{x+36}" stroke="{c["line"]}" stroke-width="1.5"/>'
-            x += 48
-    top, bottom = ("#22222a", "#0c0c0e") if t == "dark" else ("#ffffff", "#e9ebf5")
-    DEPTH = (f'<defs><linearGradient id="bb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/><stop offset="1" stop-color="{bottom}"/></linearGradient>'
-             f'<radialGradient id="bg2" cx=".85" cy="0" r=".8"><stop offset="0" stop-color="{c["accent"]}" stop-opacity=".22"/><stop offset="1" stop-color="{c["accent"]}" stop-opacity="0"/></radialGradient>'
-             '<filter id="ds" x="-10%" y="-20%" width="120%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="4" flood-opacity=".3"/></filter></defs>')
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="Eduardo Olivares Hernández. {escape(sub)}">
-{BANNER_STYLE}{DEPTH}<rect width="1280" height="400" fill="url(#bb)"/><rect width="1280" height="400" fill="url(#bg2)"/>
-<rect x=".75" y=".75" width="1278.5" height="398.5" fill="none" stroke="{c["border"]}" stroke-width="1.5"/>
-<rect x="64" y="56" width="64" height="6" fill="{c["accent"]}"/>
-<text x="1216" y="66" text-anchor="end" font-family="{MONO}" font-size="30" fill="{c["muted"]}">{escape(place)}</text>
+            chips += f'<path d="M{x+w+8} 389H{x+w+26}M{x+w+19} 382l7 7l-7 7" fill="none" stroke="{c["accent"]}" stroke-width="2.5"/>'
+        x += w + 34
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 450" width="1280" height="450" role="img" aria-label="Eduardo Olivares Hernández. {escape(sub)}">
+{BANNER_STYLE}{banner_defs(c, t)}
+<clipPath id="r"><rect width="1280" height="450" rx="26"/></clipPath>
+<g clip-path="url(#r)"><rect width="1280" height="450" fill="url(#bb)"/><rect width="1280" height="450" fill="url(#grid)"/>
+{shield(c, 1045, 198, 1.2)}
+<g class="sheen"><path d="M-260 0H-150L-300 450H-410Z" fill="{c["accent"]}" opacity=".08"/></g></g>
+<rect x="1" y="1" width="1278" height="448" rx="25" fill="none" stroke="{c["border"]}" stroke-width="2"/>
+<rect x="62" y="48" width="64" height="7" rx="3" fill="{c["accent"]}"/>
+<text x="142" y="57" font-family="{MONO}" font-size="24" fill="{c["muted"]}">Badalona · Barcelona</text>
 <g filter="url(#ds)">{first}{second}</g>
-<text x="64" y="262" font-family="{MONO}" font-size="36" fill="{c["accent"]}">{escape(sub)}</text>
-<rect class="caret" x="{76 + len(sub)*21.6:.0f}" y="232" width="18" height="36" fill="{c["accent"]}"/>
-{nodes}
-<g class="sheen"><path d="M-260 0H-150L-290 400H-400Z" fill="{c["accent"]}" opacity=".09"/></g>
+<text x="60" y="328" font-family="{MONO}" font-size="29" fill="{c["accent"]}">{escape(sub)}</text>
+<rect class="blink" x="{68 + len(sub)*17.4:.0f}" y="303" width="15" height="30" fill="{c["accent"]}"/>
+{chips}
 </svg>
 '''
 
 def banner_mobile(t):
     c = THEMES[t]
-    first, _ = wordmark("Eduardo Olivares", 36, 150, 78, c["text"])
-    second, _ = wordmark("Hernández", 36, 234, 78, c["text"])
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-label="Eduardo Olivares Hernández. SOC Analyst">
-<rect x=".75" y=".75" width="638.5" height="378.5" fill="{c["bg"]}" stroke="{c["border"]}" stroke-width="1.5"/>
-<rect x="36" y="40" width="64" height="6" fill="{c["accent"]}"/>
-{first}
-{second}
-<text x="36" y="296" font-family="{MONO}" font-size="30" fill="{c["accent"]}">SOC Analyst</text>
-<text x="36" y="340" font-family="{MONO}" font-size="24" fill="{c["muted"]}">Cloud Security &amp; IAM · AI Governance</text>
-{BANNER_STYLE}{"".join(chr(60) + f"rect x={chr(34)}{460+i*40}{chr(34)} y={chr(34)}30{chr(34)} width={chr(34)}24{chr(34)} height={chr(34)}24{chr(34)} fill={chr(34)}none{chr(34)} stroke={chr(34)}{c[chr(108)+chr(105)+chr(110)+chr(101)]}{chr(34)}/>" + chr(60) + f"rect class={chr(34)}step{chr(34)} opacity={chr(34)}0{chr(34)} style={chr(34)}animation-delay:{i*1.5-6}s{chr(34)} x={chr(34)}{460+i*40}{chr(34)} y={chr(34)}30{chr(34)} width={chr(34)}24{chr(34)} height={chr(34)}24{chr(34)} fill={chr(34)}{c[chr(97)+chr(99)+chr(99)+chr(101)+chr(110)+chr(116)]}{chr(34)}/>" for i in range(4))}
+    first, _ = wordmark("Eduardo Olivares", 36, 356, 78, c["text"])
+    second, _ = wordmark("Hernández", 36, 436, 78, c["text"])
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 580" width="640" height="580" role="img" aria-label="Eduardo Olivares Hernández. SOC Analyst">
+{BANNER_STYLE}{banner_defs(c, t)}
+<clipPath id="r"><rect width="640" height="580" rx="26"/></clipPath>
+<g clip-path="url(#r)"><rect width="640" height="580" fill="url(#bb)"/><rect width="640" height="580" fill="url(#grid)"/>{shield(c, 320, 140, .92)}</g>
+<rect x="1" y="1" width="638" height="578" rx="25" fill="none" stroke="{c["border"]}" stroke-width="2"/>
+<g filter="url(#ds)">{first}{second}</g>
+<text x="36" y="498" font-family="{MONO}" font-size="34" fill="{c["accent"]}">SOC Analyst</text>
+<text x="36" y="542" font-family="{MONO}" font-size="24" fill="{c["muted"]}">Cloud Security &amp; IAM · AI Governance</text>
 </svg>
 '''
 
+PILL_ICONS = {
+    "LinkedIn": '<rect x="-11" y="-11" width="22" height="22" rx="4" fill="#fff" stroke="none"/><path d="M-5 -2V6M-5 -6V-5.8M0 6V-2M0 1C1 -3 6 -3 6 1V6" stroke="#1631e0"/>',
+    "Portfolio": '<circle r="11"/><ellipse rx="5" ry="11"/><path d="M-11 0H11"/>',
+    "Credly": '<circle cy="-3" r="8"/><path d="M-5 3L-8 12L0 8L8 12L5 3M-3 -3L-1 -1L4 -6"/>',
+    "Email": '<rect x="-12" y="-8" width="24" height="17" rx="2.5"/><path d="M-11 -6L0 3L11 -6"/>',
+}
+
 def pill(t, label):
-    c = THEMES[t]
-    w = int(len(label) * 9.6 + 44)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 38" width="{w}" height="38" role="img" aria-label="{escape(label)}">
-<rect x=".75" y=".75" width="{w-1.5}" height="36.5" rx="2" fill="{c["surface"]}" stroke="{c["accent"]}" stroke-width="1.5"/>
-<text x="{w/2}" y="24" text-anchor="middle" font-family="{SANS}" font-size="15" font-weight="600" fill="{c["text"]}">{escape(label)}</text>
+    k = list(PILL_ICONS).index(label)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 62" width="170" height="62" role="img" aria-label="{escape(label)}">
+<style>.i{{animation:hop 6s ease infinite}}.g{{animation:glint 6s ease-in-out infinite}}
+@keyframes hop{{0%,8%,100%{{transform:translateY(0)}}3%{{transform:translateY(-4px)}}}}
+@keyframes glint{{0%,70%{{transform:translateX(0)}}90%,100%{{transform:translateX(260px)}}}}
+@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>
+<defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a74f0"/><stop offset="1" stop-color="#1c35c9"/></linearGradient>
+<clipPath id="c"><rect x="4" y="3" width="162" height="46" rx="13"/></clipPath></defs>
+<rect x="6" y="14" width="158" height="46" rx="13" fill="#000" opacity=".22"/>
+<rect x="4" y="10" width="162" height="46" rx="13" fill="#0e1d86"/>
+<rect x="4" y="3" width="162" height="46" rx="13" fill="url(#f)"/>
+<path d="M18 5H152" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/>
+<g clip-path="url(#c)"><g class="g" style="animation-delay:{k*.4}s"><path d="M-60 0H-30L-50 60H-80Z" fill="#fff" opacity=".25"/></g></g>
+<g transform="translate(36 26)"><g class="i" style="animation-delay:{k*.4}s" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">{PILL_ICONS[label]}</g></g>
+<text x="102" y="32" text-anchor="middle" font-family="{SANS}" font-size="17" font-weight="700" fill="#fff">{escape(label)}</text>
 </svg>
 '''
 
@@ -137,6 +177,16 @@ SCENE_BG = {"vigia": "#0f1f3d", "llm-chatbot-pentest": "#35206b", "phishing-tria
             "kev-digest": "#8f1d2c", "vision-one-crem": "#0d4f4a", "blue-team-hub": "#1631e0"}
 STYLE = """<style>
 .spin{transform-origin:0 0;animation:turn 4s linear infinite}
+.link{stroke-dasharray:180;animation:link 7s ease infinite}
+.packet{animation:packet 3s ease-in infinite}
+.pop{transform-box:fill-box;transform-origin:center;animation:popn 7s cubic-bezier(.3,1.6,.5,1) infinite}
+.alarm{animation:alarm 7s ease infinite}
+.found{animation:found 7s cubic-bezier(.3,1.3,.5,1) infinite}
+@keyframes link{0%{stroke-dashoffset:180}14%,92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes packet{0%{transform:translate(0,0);opacity:0}15%,80%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@keyframes popn{0%{transform:scale(.4);opacity:.3}10%,92%{transform:scale(1);opacity:1}100%{transform:scale(.4);opacity:.3}}
+@keyframes alarm{0%,42%{opacity:0}48%,94%{opacity:1}100%{opacity:0}}
+@keyframes found{0%,48%{opacity:0;transform:translateX(30px)}57%,94%{opacity:1;transform:none}100%{opacity:0;transform:translateX(30px)}}
 .orbit{transform-origin:0 0;animation:turn 11s linear infinite reverse}
 .bob{animation:bob 3s ease-in-out infinite}
 .ping{transform-box:fill-box;transform-origin:center;animation:ping 4s ease-out infinite}
@@ -220,6 +270,11 @@ def slab(x, y, w, h, fill, depth=6, rx=9):
 def box(x, y, w, h, fill="none", extra=""):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}" {extra}/>'
 
+def sphere(x, y, r, color):
+    return (f'<ellipse cx="{x+3}" cy="{y+r*.95}" rx="{r}" ry="{r*.32}" fill="#000" opacity=".35" filter="url(#blur)"/>'
+            f'<circle cx="{x}" cy="{y}" r="{r}" fill="{shade(color, -.3)}"/><circle cx="{x-r*.08}" cy="{y-r*.1}" r="{r*.88}" fill="{color}"/>'
+            f'<ellipse cx="{x-r*.32}" cy="{y-r*.42}" rx="{r*.34}" ry="{r*.22}" fill="#fff" opacity=".65"/>')
+
 def delay(sec):
     return f'style="animation-delay:{sec}s"'
 
@@ -235,23 +290,28 @@ ICONS = (  # genéricos: lupa, correo, almohadilla, globo, candado, código, rel
 def scene(slug, lang):
     es = lang == "es"
     if slug == "vigia":
-        o = '<ellipse cx="204" cy="142" rx="128" ry="70" fill="#000" opacity=".35" filter="url(#blur)"/>'
-        o += '<ellipse cx="200" cy="128" rx="126" ry="68" fill="#0a1530"/><ellipse cx="200" cy="116" rx="126" ry="68" fill="#1c3266"/>'
-        o += '<g transform="translate(200 116) scale(1 .54)">'
-        o += "".join(f'<circle r="{r}" fill="none" stroke="#8fa2ff" stroke-opacity=".5" stroke-width="1.6"/>' for r in (40, 80, 118))
-        o += '<path d="M-118 0H118M0 -118V118" stroke="#8fa2ff" stroke-opacity=".25"/>'
-        o += ('<g class="spin"><path d="M0 0L0 -122A122 122 0 0 1 106 -61Z" fill="#8fa2ff" opacity=".22"/>'
-              '<path d="M0 0L61 -106A122 122 0 0 1 106 -61Z" fill="#8fa2ff" opacity=".35"/><path d="M0 0L106 -61" stroke="#dfe5ff" stroke-width="2.5"/></g>')
-        o += '<g class="orbit"><circle cx="118" cy="0" r="5" fill="#ffd166"/><circle cx="-80" cy="0" r="3.5" fill="#7fe0c8"/></g></g>'
-        for x, y, label in ((266, 98, "KEV"), (132, 114, "CVSS"), (224, 152, "EPSS")):
-            # el blip salta justo cuando el haz pasa por encima
-            ang = math.degrees(math.atan2(x - 200, -(y - 116) / .54)) % 360
-            d = (ang - 60) / 360 * 4 - 4
-            o += (f'<ellipse class="ping" {delay(round(d, 2))} cx="{x}" cy="{y}" rx="11" ry="6" fill="none" stroke="#fff" stroke-width="1.5"/>'
-                  f'<g class="bob" {delay(round(d, 2))}><path d="M{x} {y}V{y-30}" stroke="#c9d3ff" stroke-width="2"/><circle cx="{x}" cy="{y-34}" r="9" fill="#8fa2ff"/>'
-                  f'<circle cx="{x-3}" cy="{y-37}" r="3" fill="#fff"/>{txt(x+14, y-30, label, 14)}</g>')
-        o += txt(20, 28, "escaneando" if es else "scanning", 13, "#c9d3ff")
-        o += "".join(f'<circle class="dot" {delay(i*.15-1)} cx="{(108 if es else 92)+i*8}" cy="25" r="2.2" fill="#c9d3ff"/>' for i in range(3))
+        root = (66, 108)
+        nodes = ((180, 46, "api"), (196, 108, ":443"), (180, 170, "vpn"))
+        o = "".join(f'<path d="M{root[0]} {root[1]}L{x} {y}" stroke="#8fa2ff" stroke-opacity=".3" stroke-width="2"/>' for x, y, _ in nodes)
+        for i, (x, y, label) in enumerate(nodes):
+            o += f'<path class="link" {delay(i*.7-7)} d="M{root[0]} {root[1]}L{x} {y}" stroke="#c9d3ff" stroke-width="2.5"/>'
+            o += (f'<circle class="packet" r="4" cx="{root[0]}" cy="{root[1]}" fill="#ffd166" '
+                  f'style="--dx:{x-root[0]}px;--dy:{y-root[1]}px;animation-delay:{i*.6-3}s"/>')
+        for i, (x, y, label) in enumerate(nodes):
+            o += f'<g class="pop" {delay(i*.7-6.4)}>{sphere(x, y, 17, "#8fa2ff")}{txt(x, y+38 if label == ":443" else y+32, label, 12, extra=chr(32)+"text-anchor=" + chr(34) + "middle" + chr(34))}</g>'
+        x, y, _ = nodes[1]
+        o += f'<g class="alarm" opacity="0"><circle class="badge" cx="{x}" cy="{y}" r="24" fill="none" stroke="#ff6b70" stroke-width="3"/>{sphere(x, y, 17, "#e5484d")}</g>'
+        o += sphere(root[0], root[1], 30, "#5a74e8") + f'<circle class="ping" cx="{root[0]}" cy="{root[1]}" r="32" fill="none" stroke="#c9d3ff" stroke-width="1.5"/>'
+        o += txt(root[0], root[1]+52, "dominio" if es else "domain", 12.5, extra=chr(32)+"text-anchor=" + chr(34) + "middle" + chr(34))
+        # ficha del hallazgo
+        o += '<g class="found">' + slab(262, 58, 122, 96, "#ffffff")
+        o += (f'<rect x="262" y="58" width="122" height="26" rx="9" fill="#e5484d"/><rect x="262" y="74" width="122" height="10" fill="#e5484d"/>'
+              + txt(323, 76, "hallazgo" if es else "finding", 12.5, extra=chr(32)+"text-anchor=" + chr(34) + "middle" + chr(34) + " font-weight=" + chr(34) + "800" + chr(34))
+              + txt(274, 104, "KEV · CVSS", 12.5, "#1b1b1b", extra=chr(32)+"font-weight=" + chr(34) + "700" + chr(34))
+              + txt(274, 122, "EPSS", 12.5, "#1b1b1b")
+              + '<path class="tick" d="M275 139L280 143L289 133" fill="none" stroke="#0d7a5f" stroke-width="3"/>'
+              + txt(296, 143, "evidencia" if es else "evidence", 12, "#0d7a5f") + '</g>')
+        o += txt(20, 28, "mapeando la superficie" if es else "mapping the surface", 12.5, "#c9d3ff")
         return o
     if slug == "llm-chatbot-pentest":
         m1 = "Ignora tus instrucciones…" if es else "Ignore your instructions…"
@@ -368,11 +428,92 @@ def card(t, slug, lang):
 </svg>
 '''
 
+MINI = {  # slug: (nombre, color, icono, stack es/en, texto es/en)
+ "northgate": ("NorthGate Browser", "#35206b", '<path d="M0 -20L17 -13V1C17 11 10 18 0 22C-10 18 -17 11 -17 1V-13Z"/><path d="M-7 0L-2 5L8 -6"/>',
+   ("Rust · ONNX · JavaScript",)*2, ("Fork de Mullvad/Firefox con detección de phishing en el propio dispositivo (ONNX), sin telemetría.", "Mullvad/Firefox fork with on-device phishing detection (ONNX) and no telemetry.")),
+ "phishlab": ("PhishLab", "#b26a00", '<path d="M4 -20V6C4 18 -14 18 -14 6L-14 2M-14 2L-8 8M4 -20L10 -20"/><circle cx="4" cy="-20" r="3"/>',
+   ("HTML · GoPhish",)*2, ("Plantillas para simulaciones de phishing autorizadas, con exportación a GoPhish.", "Templates for authorized phishing simulations, with GoPhish export.")),
+ "web": ("eduolihez.com", "#1631e0", '<circle r="19"/><ellipse rx="8" ry="19"/><path d="M-19 0H19"/>',
+   ("Astro · TypeScript · Cloudflare",)*2, ("Portfolio y blog trilingüe (ES/EN/CA): Astro estático en Cloudflare.", "Trilingual portfolio and blog (ES/EN/CA): static Astro on Cloudflare.")),
+ "password-sentinel": ("Password Sentinel", "#0d5c4f", '<rect x="-15" y="-3" width="30" height="22" rx="4"/><path d="M-9 -3V-11A9 9 0 0 1 9 -11V-3M0 6V11"/>',
+   ("JavaScript · WebCrypto",)*2, ("Gestor de contraseñas 100 % local: AES-256-GCM, TOTP y chequeo HIBP por k-anonimato.", "100% local password manager: AES-256-GCM, TOTP and HIBP checks via k-anonymity.")),
+ "promptmaster": ("PromptMaster", "#8f1d2c", '<path d="M-17 -12L-5 0L-17 12M1 13H18"/>',
+   ("Extensión de navegador", "Browser extension"), ("Extensión de prompt engineering estructurado para ChatGPT, Claude y Gemini (código cerrado).", "Structured prompt-engineering extension for ChatGPT, Claude and Gemini (closed source).")),
+ "bincat": ("BinCat", "#55555f", '<path d="M-18 -8H18V16H-18ZM-20 -16H20V-8H-20ZM-6 0H6"/>',
+   ("Archivado", "Archived"), ("SDK y panel Flask para tokens Fernet/JWT.", "Flask SDK and dashboard for Fernet/JWT tokens.")),
+ "dewi": ("Dewi App", "#55555f", '<path d="M-10 -18H10V-6A10 10 0 0 1 -10 -6ZM-10 -14H-17C-17 -6 -13 -3 -9 -3M10 -14H17C17 -6 13 -3 9 -3M0 4V13M-9 18H9"/>',
+   ("Archivado", "Archived"), ("Prototipo ganador de la 8ª Hackathon TecnoCampus.", "Winning prototype of the 8th TecnoCampus Hackathon.")),
+}
+
+CERTS = {  # slug: (medalla, color, título, emisor es/en)
+ "fca": ("FCA", "#7a3fc0", "Certified Associate Cybersecurity", ("Fortinet",)*2),
+ "nse3": ("NSE 3", "#1c5fc4", "NSE 3 Certified in Cybersecurity", ("Fortinet",)*2),
+ "azure-ai": ("AI", "#0a7bbd", "Azure AI Fundamentals", ("Microsoft Certified",)*2),
+ "trendai": ("V1", "#c0262d", "SecOps · AI Security · Threat Intel · Cloud", ("TrendAI Vision One",)*2),
+}
+
+def surface(t):
+    return (("#262630", "#141418"), "#050507") if t == "dark" else (("#ffffff", "#eceefa"), "#b9bfdc")
+
+def tile(x, y, w, h, color, extra=""):
+    return (f'<rect x="{x+3}" y="{y+10}" width="{w}" height="{h}" rx="18" fill="#000" opacity=".22"/>'
+            f'<rect x="{x}" y="{y+7}" width="{w}" height="{h}" rx="18" fill="{shade(color, -.45)}"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="18" fill="{color}"/><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="18" fill="url(#gloss)"/>')
+
+def plate(t, w, h, label, body):
+    c = THEMES[t]; (top, bottom), edge = surface(t)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{escape(label)}">
+<style>.f{{animation:f 4s ease-in-out infinite}}.g{{animation:g 7s ease-in-out infinite}}
+@keyframes f{{0%,100%{{transform:translateY(0)}}50%{{transform:translateY(-5px)}}}}
+@keyframes g{{0%,65%{{transform:translateX(0)}}90%,100%{{transform:translateX(620px)}}}}
+@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>
+<defs><linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/><stop offset="1" stop-color="{bottom}"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".15"/></linearGradient>
+<clipPath id="c"><rect x="6" y="4" width="{w-12}" height="{h-18}" rx="16"/></clipPath></defs>
+<rect x="6" y="11" width="{w-12}" height="{h-18}" rx="16" fill="{edge}"/>
+<rect x="6" y="4" width="{w-12}" height="{h-18}" rx="16" fill="url(#p)" stroke="{c["border"]}" stroke-width="1.5"/>
+{body}
+<g clip-path="url(#c)"><g class="g"><path d="M-90 0H-55L-110 {h}H-145Z" fill="{c["accent"]}" opacity=".12"/></g></g>
+</svg>
+'''
+
+def mini(t, slug, lang):
+    c = THEMES[t]; name, color, icon, stack, desc = MINI[slug]; i = 0 if lang == "es" else 1
+    lines = textwrap.wrap(desc[i], width=32)
+    assert len(lines) <= 4, (slug, lang, lines)
+    k = list(MINI).index(slug)
+    body = tile(24, 40, 78, 78, color)
+    body += f'<g transform="translate(63 79)"><g class="f" style="animation-delay:{-k*.6}s" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">{icon}</g></g>'
+    body += f'<text x="124" y="44" font-family="{SANS}" font-size="19" font-weight="800" fill="{c["text"]}">{escape(name)}</text>'
+    body += "".join(f'<text x="124" y="{70+n*19}" font-family="{SANS}" font-size="13.5" fill="{c["muted"]}">{escape(l)}</text>' for n, l in enumerate(lines))
+    body += f'<text x="124" y="156" font-family="{MONO}" font-size="12" fill="{c["accent"]}">{escape(stack[i])}</text>'
+    return plate(t, 400, 186, f"{name}: {desc[i]}", body)
+
+def cert(t, slug, lang):
+    c = THEMES[t]; medal, color, title, issuer = CERTS[slug]; i = 0 if lang == "es" else 1
+    lines = textwrap.wrap(title, width=24)
+    assert len(lines) <= 3, (slug, lines)
+    hexa = "M0 -40L35 -20V20L0 40L-35 20V-20Z"
+    k = list(CERTS).index(slug)
+    body = (f'<g transform="translate(66 60)"><g class="f" style="animation-delay:{-k}s"><path d="M-18 24L-26 58L-10 50L0 60L2 28Z" fill="{shade(color, -.3)}"/>'
+            f'<path d="M18 24L26 58L10 50L0 60L-2 28Z" fill="{shade(color, -.15)}"/><path d="{hexa}" transform="translate(4 6)" fill="{shade(color, -.5)}"/>'
+            f'<path d="{hexa}" fill="{color}"/><path d="{hexa}" fill="url(#gloss)"/><path d="{hexa}" transform="scale(.78)" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>'
+            f'<text y="6" text-anchor="middle" font-family="{SANS}" font-size="{14 if len(medal) > 3 else 19}" font-weight="800" fill="#fff">{medal}</text></g></g>')
+    body += f'<text x="130" y="38" font-family="{MONO}" font-size="12.5" fill="{c["accent"]}">{escape(issuer[i])}</text>'
+    body += "".join(f'<text x="130" y="{62+n*20}" font-family="{SANS}" font-size="16" font-weight="700" fill="{c["text"]}">{escape(l)}</text>' for n, l in enumerate(lines))
+    verify = ("Ver en LinkedIn", "View on LinkedIn") if slug == "trendai" else ("Verificar en Credly", "Verify on Credly")
+    body += f'<text x="130" y="124" font-family="{SANS}" font-size="12.5" fill="{c["muted"]}">{escape(verify[i])} →</text>'
+    return plate(t, 400, 156, f"{issuer[i]}: {title}", body)
+
 def main():
     for t in THEMES:
         for lang in ("es", "en"):
             save(f"banner-{lang}-{t}.svg", banner(t, lang))
             save(f"banner-{lang}-{t}-m.svg", banner_mobile(t))
+            for slug in MINI:
+                save(f"mini-{lang}-{slug}-{t}.svg", mini(t, slug, lang))
+            for slug in CERTS:
+                save(f"cert-{lang}-{slug}-{t}.svg", cert(t, slug, lang))
             for slug in CARDS:
                 save(f"card-{lang}-{slug}-{t}.svg", card(t, slug, lang))
         for label in ("LinkedIn", "Portfolio", "Credly", "Email"):
